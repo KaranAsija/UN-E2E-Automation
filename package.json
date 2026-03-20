@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "format": "prettier --write ."
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/RegimenAutomation/universal-notification-e2e.git"
@@ -18,6 +20,7 @@
   "homepage": "https://github.com/RegimenAutomation/universal-notification-e2e#readme",
   "devDependencies": {
     "@playwright/test": "^1.58.2",
-    "@types/node": "^25.5.0"
+    "@types/node": "^25.5.0",
+    "prettier": "^3.8.1"
   }
 }
