@@ -1,11 +1,11 @@
 import { Page, Locator } from '@playwright/test';
 export class LoginPage {
   page: Page;
-  usernameInput: Locator;
-  passwordInput: Locator;
-  showPasswordIcon: Locator;
-  loginButton: Locator;
-  errorMessage: Locator;
+  readonly usernameInput: Locator;
+  readonly passwordInput: Locator;
+  readonly showPasswordIcon: Locator;
+  readonly loginButton: Locator;
+  readonly errorMessage: Locator;
   constructor(page: Page) {
     this.page = page;
     // this.endpoint = process.env.BASE_URL;
