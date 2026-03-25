@@ -1,6 +1,6 @@
 export interface UserCredentials {
-  username: string, 
-  password: string
+  username: string;
+  password: string;
 }
 export interface LoginTestData {
   validUsers: UserCredentials[];

@@ -19,7 +19,7 @@ export class LoginPage {
     await this.page.goto('/');
   }
   async fillField(locator: Locator, value: string) {
-    await locator.fill(value)
+    await locator.fill(value);
   }
   async fillUsername(username: string): Promise<void> {
     await this.usernameInput.fill(username);

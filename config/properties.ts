@@ -1,4 +1,4 @@
-import dotenv from "dotenv";
+import dotenv from 'dotenv';
 
 dotenv.config();
 
@@ -13,10 +13,10 @@ function requireEnv(name: string): string {
 }
 
 export const properties = {
-  baseURL: requireEnv("BASE_URL"),
+  baseURL: requireEnv('BASE_URL'),
 
   credentials: {
-    username: requireEnv("USERNAME"),
-    password: requireEnv("PASSWORD"),
+    username: requireEnv('USERNAME'),
+    password: requireEnv('PASSWORD'),
   },
 };
