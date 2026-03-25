@@ -18,14 +18,8 @@ export class LoginPage {
   async navigate(): Promise<void> {
     await this.page.goto('/');
   }
-  async fillField(locator: Locator, value: string) {
+  async fillField(locator: Locator, value: string): Promise<void> {
     await locator.fill(value);
-  }
-  async fillUsername(username: string): Promise<void> {
-    await this.usernameInput.fill(username);
-  }
-  async fillPassword(pass: string): Promise<void> {
-    await this.passwordInput.fill(pass);
   }
   async clickPasswordIcon(): Promise<void> {
     await this.showPasswordIcon.click();
@@ -34,8 +28,8 @@ export class LoginPage {
     await this.loginButton.click();
   }
   async login(username: string, password: string): Promise<void> {
-    await this.fillUsername(username);
-    await this.fillPassword(password);
+    await this.fillField(this.usernameInput, username);
+    await this.fillField(this.passwordInput,password);
     await this.clickLoginBtn();
   }
   async clickShowPassword(): Promise<void> {
