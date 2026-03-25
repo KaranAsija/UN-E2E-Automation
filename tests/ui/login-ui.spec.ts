@@ -26,11 +26,11 @@ test.describe('Login Page test cases', () => {
     await expect(loginPage.page).toHaveURL('/dashboard');
   });
   test('Verify login button remains disabled when only username is entered.', async () => {
-    await loginPage.fillField(loginPage.usernameInput, properties.credentials.username);
+    await loginPage.fillField(loginPage.usernameInput, LoginData.invalidUsers[0].username);
     await expect(loginPage.loginButton).toBeDisabled();
   });
   test('Verify login button remains diabled when only password is entered', async () => {
-    await loginPage.fillField(loginPage.passwordInput, properties.credentials.password);
+    await loginPage.fillField(loginPage.passwordInput, LoginData.invalidUsers[0].password);
     await expect(loginPage.loginButton).toBeDisabled();
   });
   test('Verify login button is enabled when both fields are non-empty', async () => {

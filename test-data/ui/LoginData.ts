@@ -1,16 +1,5 @@
 import { LoginTestData } from '../../types/login.types';
 export const LoginData: LoginTestData = {
-  validUsers: [
-    {
-      username: 'validUser',
-      password: 'Valid@123',
-    },
-    {
-      username: 'adminUser',
-      password: 'Admin@123',
-    },
-  ],
-
   invalidUsers: [
     {
       username: 'karan',
