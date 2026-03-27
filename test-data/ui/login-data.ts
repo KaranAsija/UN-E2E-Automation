@@ -1,4 +1,4 @@
-import { LoginTestData } from '../../types/login.types';
+import { LoginTestData } from '../../types/login-types';
 export const LoginData: LoginTestData = {
   invalidUsers: [
     {
