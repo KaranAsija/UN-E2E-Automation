@@ -14,6 +14,7 @@ export class PomManager {
 
   constructor(page: Page) {
     this.page = page;
+    // LoginPage class object
     this.loginPage = new LoginPage(page);
     // this.emailPage = new EmailPage(page);
     // this.slackPage = new SlackPage(page);
