@@ -14,9 +14,10 @@ function requireEnv(name: string): string {
 
 export const properties = {
   baseURL: requireEnv('BASE_URL'),
-
-  credentials: {
-    username: requireEnv('USERNAME'),
-    password: requireEnv('PASSWORD'),
-  },
 };
+export function getCredentials() {
+return {
+username: requireEnv('USERNAME'),
+password: requireEnv('PASSWORD'),
+};
+}
