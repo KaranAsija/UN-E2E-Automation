@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
-import { LoginData } from '../../test-data/ui/LoginData';
+import { LoginData } from '../../test-data/ui/login-data';
 import { PomManager } from '../../pages/PomManager';
 import { LoginPage } from '../../pages/LoginPage';
-import { properties } from '../../config/properties';
+import { properties, getCredentials } from '../../config/properties';
 test.describe('Login Page test cases', () => {
   let loginPage!: LoginPage;
   test.beforeEach(async ({ page }) => {
@@ -12,14 +12,14 @@ test.describe('Login Page test cases', () => {
   });
   test('Verify page title is Universal Notifier and is accessible', async () => {
     await expect(loginPage.page, "Verify page title is 'Universal Notifier'").toHaveTitle('Universal Notifier');
-    await expect(loginPage.page, 'Verify login page URL is correct').toHaveURL('/');
+    await expect(loginPage.page, 'Verify login page URL is correct').toHaveURL('/', {timeout: 5000});
   });
   test('Verify initially login button is disabled', async () => {
     await expect(loginPage.loginButton, 'Verify login button is visible on load').toBeVisible();
     await expect(loginPage.loginButton, 'Verify login button is disabled initially').toBeDisabled();
   });
   test('Verify login with valid credentials', async () => {
-    await loginPage.login(properties.credentials.username, properties.credentials.password);
+    await loginPage.login(getCredentials().username, getCredentials().password);
     await loginPage.page.waitForURL('/dashboard');
     await expect(loginPage.page, 'Verify user navigates to dashboard after successful login').toHaveURL('/dashboard', {timeout: 10000});
   });
@@ -57,7 +57,7 @@ test.describe('Login Page test cases', () => {
     await loginPage.fillField(loginPage.passwordInput, pass);
     await expect(loginPage.passwordInput, 'Verify password field is masked by default').toHaveAttribute('type', 'password');
   });
-  test.only('Verify show password icon makes the password unmasked', async () => {
+  test('Verify show password icon makes the password unmasked', async () => {
     const username = LoginData.invalidUsers[1].username;
     const password = LoginData.invalidUsers[1].password;
     await loginPage.fillField(loginPage.usernameInput, username);
