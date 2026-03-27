@@ -8,30 +8,36 @@ export class LoginPage {
   readonly errorMessage: Locator;
   constructor(page: Page) {
     this.page = page;
-    // this.endpoint = process.env.BASE_URL;
-    this.usernameInput = page.locator('[data-testid="username-input"]');
-    this.passwordInput = page.locator('[data-testid="password-input"]');
-    this.showPasswordIcon = page.locator("//button[@type='button']");
+    //username input locator
+    this.usernameInput = page.getByTestId("username-input");
+    //password input locator
+    this.passwordInput = page.getByTestId("password-input");
+    //show password toggle button locator
+    this.showPasswordIcon = page.getByRole('button', {name: 'Show Password'});
+    //login button locator
     this.loginButton = page.locator('#login-btn');
+    //error message container locator
     this.errorMessage = page.locator('.error-message');
   }
-  async navigate(): Promise<void> {
+  // Navigates to application login page URL
+  async navigateToUrl(): Promise<void> {
     await this.page.goto('/');
   }
+  // Fills provided value into specified input field locator
   async fillField(locator: Locator, value: string): Promise<void> {
     await locator.fill(value);
   }
-  async clickPasswordIcon(): Promise<void> {
-    await this.showPasswordIcon.click();
-  }
+  // Clicks login button to submit login form
   async clickLoginBtn(): Promise<void> {
     await this.loginButton.click();
   }
+  // Performs login action using username and password
   async login(username: string, password: string): Promise<void> {
     await this.fillField(this.usernameInput, username);
     await this.fillField(this.passwordInput,password);
     await this.clickLoginBtn();
   }
+  // Clicks show password icon to toggle password visibility
   async clickShowPassword(): Promise<void> {
     await this.showPasswordIcon.click();
   }
