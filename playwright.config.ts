@@ -1,7 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 import { properties } from './config/properties';
 
-
 /**
  * @see https://playwright.dev/docs/test-configuration
  */
@@ -24,7 +23,7 @@ export default defineConfig({
     baseURL: properties.baseURL as string,
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
-    video: 'retain-on-failure'
+    video: process.env.CI ? 'retain-on-failure' : 'off',
   },
 
   /* Configure projects for major browsers */
