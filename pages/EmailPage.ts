@@ -43,7 +43,7 @@ export class EmailPage {
     this.bccInput = page.locator('#bcc');
     this.subjectInput = page.locator('#subject');
     this.bodyInput = page.locator('.ProseMirror');
-    this.sendButton = page.locator('.button-container');
+    this.sendButton = page.getByRole('button', {name: 'Send'});
 
     //tabs
     this.previewTab = page.getByRole('button', { name: 'Preview' });
