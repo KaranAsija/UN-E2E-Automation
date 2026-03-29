@@ -21,3 +21,9 @@ username: requireEnv('USERNAME'),
 password: requireEnv('PASSWORD'),
 };
 }
+export function getSlackConfig() {
+return {
+validChannelId1: requireEnv('VALID_CHANNEL_ID1'),
+validChannelId2: requireEnv('VALID_CHANNEL_ID2'),
+};
+}
