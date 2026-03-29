@@ -6,8 +6,8 @@ import { EmailData } from '../../test-data/ui/email-data'
 test.describe('Email Page', () => {
   let emailPage!: EmailPage;
 
-  test.beforeEach(async ({ authPage }) => {
-    const pom = new PomManager(authPage);
+  test.beforeEach(async ({ page }) => {
+    const pom = new PomManager(page);
     emailPage = pom.emailPage;
     await emailPage.navigateToEmailPage();
   });
