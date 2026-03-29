@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { DashboardPage } from '../pages/DashboardPage';
+import { DashboardPage } from '../../pages/DashboardPage';
 import { PomManager } from '../pages/PomManager';
 import { validateDateSorting, validateStringSorting } from '../utils/sortUtils';
 
