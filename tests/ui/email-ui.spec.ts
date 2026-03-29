@@ -1,4 +1,4 @@
-import { test, expect } from '../../fixtures/ui/base-test';
+import { test, expect } from '@playwright/test';
 import { EmailPage } from '../../pages/EmailPage';
 import { PomManager } from '../../pages/PomManager';
 import { EmailData } from '../../test-data/ui/email-data'
