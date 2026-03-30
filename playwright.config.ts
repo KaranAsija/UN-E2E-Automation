@@ -46,11 +46,7 @@ export default defineConfig({
     },
     {
       name: 'ui-webkit',
-
       testDir: './tests/ui',
-
-      dependencies: ['setup-ui'],
-
       use: {
         ...devices['Desktop Safari'],
         baseURL: properties.baseURL
