@@ -31,19 +31,42 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      name: 'ui-chromium',
+      testDir: './tests/ui',
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: properties.baseURL
+      }
     },
-
     {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
+      name: 'ui-firefox',
+      testDir: './tests/ui',
+      use: {
+        ...devices['Desktop Firefox'],
+        baseURL: properties.baseURL
+      }
     },
-
     {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
+      name: 'ui-webkit',
+      testDir: './tests/ui',
+      use: {
+        ...devices['Desktop Safari'],
+        baseURL: properties.baseURL
+      }
     },
+    {
+      name: 'api-tests',
+      testDir: './tests/api',
+      use: {
+        baseURL: properties.apiBaseURL as string,
+        extraHTTPHeaders: {
+          "X-Client-Id": process.env.CLIENT_ID || "",
+          "Content-type": "application/json"
+        },
+        trace: 'off',
+        video: 'off'
+      }
+    }
 
     /* Test against mobile viewports. */
     // {

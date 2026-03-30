@@ -14,6 +14,8 @@ function requireEnv(name: string): string {
 
 export const properties = {
   baseURL: requireEnv('BASE_URL'),
+  apiBaseURL: requireEnv('API_URL'),
+  clientId: requireEnv('CLIENT_ID')
 };
 export function getCredentials() {
 return {
