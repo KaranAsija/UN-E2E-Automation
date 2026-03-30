@@ -3,14 +3,14 @@ import { Page } from '@playwright/test';
 import { LoginPage } from './LoginPage';
 import { EmailPage } from './EmailPage';
 // import { SlackPage } from './SlackPage';
-// import { DashboardPage } from './DashboardPage';
+import { DashboardPage } from './DashboardPage';
 
 export class PomManager {
   page: Page;
   readonly loginPage: LoginPage;
   readonly emailPage: EmailPage;
   //   readonly slackPage: SlackPage;
-  //   readonly dashboardPage: DashboardPage;
+  readonly dashboardPage: DashboardPage;
 
   constructor(page: Page) {
     this.page = page;
@@ -18,6 +18,6 @@ export class PomManager {
     this.loginPage = new LoginPage(page);
     this.emailPage = new EmailPage(page);
     // this.slackPage = new SlackPage(page);
-    // this.dashboardPage = new DashboardPage(page);
+    this.dashboardPage = new DashboardPage(page);
   }
 }
