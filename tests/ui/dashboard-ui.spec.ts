@@ -1,7 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { DashboardPage } from '../../pages/DashboardPage';
-import { PomManager } from '../pages/PomManager';
-import { validateDateSorting, validateStringSorting } from '../utils/sortUtils';
+import { PomManager } from '../../pages/PomManager';
 
 test.describe('Dashboard page', () => {
   let dashboardPage!: DashboardPage;
@@ -10,11 +9,11 @@ test.describe('Dashboard page', () => {
     dashboardPage = pom.dashboardPage;
     await dashboardPage.navigateToDashboardPage();
   });
-  test('Verify dashboard page is accessible and logs table is visible', async () => {
+  test('Verify dashboard page is accessible', async () => {
     await expect(dashboardPage.page).toHaveURL('/dashboard');
-    await expect(dashboardPage.logsTable).toBeVisible();
+    await expect(dashboardPage.logsRows.first()).toBeVisible();
   });
-  test.only('Verify all filters are visible', async () => {
+  test('Verify all filters are visible', async () => {
     await expect(dashboardPage.startDateFilter).toBeVisible();
     await expect(dashboardPage.endDateFilter).toBeVisible();
     await expect(dashboardPage.serviceFilter).toBeVisible();
@@ -36,6 +35,12 @@ test.describe('Dashboard page', () => {
   test('Verify that table contain all expected headers', async () => {
     const headers = await dashboardPage.getTableHeaders();
     expect(headers).toEqual(['S. No', 'Date', 'Service', 'Destination', 'Status', 'Attempts']);
+  });
+  test('Verify that previous button should be disabled on the first page and the next button should be disabled on the last page for the pagination table', async () => {
+    expect(dashboardPage.previousPage).toBeDisabled();
+    await dashboardPage.changePaginationSize(dashboardPage.paginationLimit100);
+    await dashboardPage.goToLastPage();
+    await expect(dashboardPage.nextPage).toBeDisabled();
   });
   test('Verify that service filter works correctly for sms service', async () => {
     await dashboardPage.applyFilter(dashboardPage.serviceFilter, 'sms');
@@ -136,14 +141,14 @@ test.describe('Dashboard page', () => {
     await dashboardPage.applySort(dashboardPage.dateSort);
     await dashboardPage.applySort(dashboardPage.dateSort);
     const values = await dashboardPage.getColumnValues(dashboardPage.dateColumn);
-    const isSorted = validateDateSorting(values, 'desc', dashboardPage.parseDate.bind(dashboardPage));
+    const isSorted = dashboardPage.validateDateSorting(values, 'desc', dashboardPage.parseDate.bind(dashboardPage));
     expect(isSorted).toBeTruthy();
   });
   test.skip('Verify Date sorting by ascending order @bug', async () => {
     await dashboardPage.changePaginationSize(dashboardPage.paginationLimit100);
     await dashboardPage.applySort(dashboardPage.dateSort);
     const values = await dashboardPage.getColumnValues(dashboardPage.dateColumn);
-    const isSorted = validateDateSorting(values, 'asc', dashboardPage.parseDate.bind(dashboardPage));
+    const isSorted = dashboardPage.validateDateSorting(values, 'asc', dashboardPage.parseDate.bind(dashboardPage));
     expect(isSorted).toBeTruthy();
   });
   test('Verify Status sorting by descending order', async () => {
@@ -151,14 +156,14 @@ test.describe('Dashboard page', () => {
     await dashboardPage.applySort(dashboardPage.statusSort);
     await dashboardPage.changePaginationSize(dashboardPage.paginationLimit100);
     const values = await dashboardPage.getColumnValues(dashboardPage.statusColumn);
-    const isSorted = validateStringSorting(values, 'desc');
+    const isSorted = dashboardPage.validateStringSorting(values, 'desc');
     expect(isSorted).toBeTruthy();
   });
   test('Verify status sorting by ascending order', async () => {
     await dashboardPage.changePaginationSize(dashboardPage.paginationLimit100);
     await dashboardPage.applySort(dashboardPage.statusSort);
     const values = await dashboardPage.getColumnValues(dashboardPage.statusColumn);
-    const isSorted = validateStringSorting(values, 'asc');
+    const isSorted = dashboardPage.validateStringSorting(values, 'asc');
     expect(isSorted).toBeTruthy();
   });
   test('Verify service sorting by descending order', async () => {
@@ -166,51 +171,32 @@ test.describe('Dashboard page', () => {
     await dashboardPage.applySort(dashboardPage.serviceSort);
     await dashboardPage.applySort(dashboardPage.serviceSort);
     const values = await dashboardPage.getColumnValues(dashboardPage.serviceColumn);
-    const isSorted = validateStringSorting(values, 'desc');
+    const isSorted = dashboardPage.validateStringSorting(values, 'desc');
     expect(isSorted).toBeTruthy();
   });
   test('Verify service sorting by ascending order', async () => {
     await dashboardPage.changePaginationSize(dashboardPage.paginationLimit100);
     await dashboardPage.applySort(dashboardPage.serviceSort);
     const values = await dashboardPage.getColumnValues(dashboardPage.serviceColumn);
-    const isSorted = validateStringSorting(values, 'asc');
+    const isSorted = dashboardPage.validateStringSorting(values, 'asc');
     expect(isSorted).toBeTruthy();
   });
-  test('Verify invalid service filter does not break the UI', async () => {
+  test('Verify invalid service filter does show any records', async () => {
     await dashboardPage.applyFilter(dashboardPage.serviceFilter, '@@');
     expect(dashboardPage.logsRows).toHaveText('No Data Found');
   });
-  test('Verify invalid status filter does not break the UI', async () => {
+  test('Verify invalid status filter does not show any records', async () => {
     await dashboardPage.applyFilter(dashboardPage.statusFilter, '@@');
     expect(dashboardPage.logsRows).toHaveText('No Data Found');
   });
-  test('Verify invalid attempts filter does not break the UI', async () => {
+  test('Verify invalid attempts filter does not show any records', async () => {
     await dashboardPage.applyFilter(dashboardPage.attemptsFilter, '@@');
     expect(dashboardPage.logsRows).toHaveText('No Data Found');
   });
-  test('Verify invalid destination filter does not break the UI', async () => {
+  test('Verify invalid destination filter does not show any records', async () => {
     await dashboardPage.applyFilter(dashboardPage.destinationFilter, '@@');
     expect(dashboardPage.logsRows).toHaveText('No Data Found');
   });
-  // test('Verify no records are shown for non existent service', async() => {
-  //     await dashboardPage.applyFilter(dashboardPage.serviceFilter, 'abcd');
-  //     await dashboardPage.waitForTableToLoad();
-  //     expect(dashboardPage.logsRows).toHaveText('No Data Found');
-  // });
-  // test('Verify no records are shown for non existent status', async() => {
-  //     await dashboardPage.applyFilter(dashboardPage.statusFilter, 'abcd');
-  //     await dashboardPage.waitForTableToLoad();
-  //     expect(dashboardPage.logsRows).toHaveText('No Data Found');
-  // });
-  // test('Verify empty service filter should show the default logs', async() => {
-  //     await dashboardPage.applyFilter(dashboardPage.serviceFilter, "  ");
-  //     await dashboardPage.waitForTableToLoad();
-  //     expect(dashboardPage.logsRows.first())
-  // });
-  test('Verify that previous button should be disabled on the first page and the next button should be disabled on the last page for the pagination table', async () => {
-    expect(dashboardPage.previousPage).toBeDisabled();
-    await dashboardPage.changePaginationSize(dashboardPage.paginationLimit100);
-    await dashboardPage.goToLastPage();
-    expect(dashboardPage.nextPage).toBeDisabled();
-  });
+  
+  
 });
