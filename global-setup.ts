@@ -3,29 +3,40 @@ import { LoginPage } from './pages/LoginPage';
 import { properties, getCredentials } from './config/properties';
 
 async function globalSetup(config: FullConfig) {
-  const browser = await chromium.launch();
+    const isApiOnlyRun =
+        process.argv.includes('--project=api-tests') &&
+        !process.argv.includes('--project=ui-chromium') &&
+        !process.argv.includes('--project=ui-firefox') &&
+        !process.argv.includes('--project=ui-webkit');
 
-  const context = await browser.newContext();
-  const page = await context.newPage();
+    if (isApiOnlyRun) {
+        console.log('Skipping global setup for API tests');
+        return;
+    }
+    console.log('Running setup for ui tests');
+    const browser = await chromium.launch();
 
-  const loginPage = new LoginPage(page);
+    const context = await browser.newContext();
+    const page = await context.newPage();
 
-  await loginPage.page.goto(properties.baseURL);
+    const loginPage = new LoginPage(page);
 
-  const credentials = getCredentials();
+    await loginPage.page.goto(properties.baseURL);
 
-  await loginPage.login(
-    credentials.username,
-    credentials.password
-  );
+    const credentials = getCredentials();
 
-  await page.waitForURL('**/dashboard');
+    await loginPage.login(
+        credentials.username,
+        credentials.password
+    );
 
-  await context.storageState({
-    path: 'storageState.json',
-  });
+    await page.waitForURL('**/dashboard');
 
-  await browser.close();
+    await context.storageState({
+        path: 'storageState.json',
+    });
+
+    await browser.close();
 }
 
 export default globalSetup;

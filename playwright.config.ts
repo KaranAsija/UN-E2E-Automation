@@ -60,7 +60,7 @@ export default defineConfig({
       use: {
         baseURL: properties.apiBaseURL as string,
         extraHTTPHeaders: {
-          "X-Client-Id": process.env.CLIENT_ID || "",
+          "X-Client-Id": properties.clientId || "",
           "Content-type": "application/json"
         },
         trace: 'off',
