@@ -72,6 +72,7 @@ export class DashboardPage {
     await ensureAuthenticated(this.page);
     await this.page.waitForURL('/dashboard');
   }
+  // Remove ordinal suffix (st, nd, rd, th) in the date
   parseDate(dateStr: string): Date {
     if (!dateStr) throw new Error('Empty date');
 
@@ -84,6 +85,7 @@ export class DashboardPage {
     }
     return parsed;
   }
+  // get values of a particular column 
   async getColumnValues(column: Locator): Promise<string[]> {
     return await column.allTextContents();
   }
@@ -108,15 +110,20 @@ export class DashboardPage {
     await pageSize.click();
     await this.waitForTableToLoad();
   }
+  // get the total rows of the pagination table
   async getRowsCount(): Promise<number> {
+    await this.waitForTableToLoad();
     return await this.logsRows.count();
   }
+  // get the column values
   async getTableHeaders(): Promise<string[]> {
     return await this.logsColumns.allTextContents();
   }
+  // wait for the pagination table to load
   async waitForTableToLoad(): Promise<void> {
     await this.logsRows.first().waitFor({ state: 'visible' });
   }
+  //get values other than what is applied on the filter
   async getInvalidColumnValues(column: Locator, expected: string): Promise<string[]> {
     const invalid: string[] = [];
     while (true) {
@@ -132,6 +139,7 @@ export class DashboardPage {
     }
     return invalid;
   }
+  // get values other than what is applied on destination filter
   async getInvalidDestinationValues(expected: string): Promise<string[]> {
     const invalid: string[] = [];
     while (true) {
@@ -149,8 +157,8 @@ export class DashboardPage {
     }
     return invalid;
   }
-}
-function validateStringSorting(values: string[], order = 'asc') {
+  // validate the sorting 
+validateStringSorting(values: string[], order: 'asc' | 'desc' = 'asc'): boolean {
   const extractStatus = (str: string) => {
     return str
       .toLowerCase()
@@ -161,8 +169,6 @@ function validateStringSorting(values: string[], order = 'asc') {
   for (let i = 0; i < values.length - 1; i++) {
     const current = extractStatus(values[i]);
     const next = extractStatus(values[i + 1]);
-
-    const comparison = current.localeCompare(next);
 
     if (order === 'asc' && current > next) {
       throw new Error(`Sorting failed at index ${i}: ${values[i]} < ${values[i + 1]}`);
@@ -175,7 +181,7 @@ function validateStringSorting(values: string[], order = 'asc') {
 
   return true;
 }
-function validateDateSorting(values: string[], order = 'desc', parseDate: (value: string) => Date): boolean {
+validateDateSorting(values: string[], order = 'desc', parseDate: (value: string) => Date): boolean {
   for (let i = 0; i < values.length - 1; i++) {
     const current = parseDate(values[i]).getTime();
     const next = parseDate(values[i + 1]).getTime();
@@ -189,4 +195,5 @@ function validateDateSorting(values: string[], order = 'desc', parseDate: (value
   }
 
   return true;
+}
 }
