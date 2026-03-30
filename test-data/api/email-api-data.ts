@@ -1,5 +1,4 @@
 import { EmailPayload } from "../../types/email-api-types"
-
 export const emailPayload: Record<string, EmailPayload> = {
     validSingleDestination: {
         service: "email",
