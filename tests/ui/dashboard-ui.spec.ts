@@ -9,118 +9,118 @@ test.describe('Dashboard page', () => {
     dashboardPage = pom.dashboardPage;
     await dashboardPage.navigateToDashboardPage();
   });
-  test('Verify dashboard page is accessible', async () => {
+  test('Verify dashboard page is accessible and logs table is visible', async () => {
     await expect(dashboardPage.page).toHaveURL('/dashboard');
-    await expect(dashboardPage.logsRows.first()).toBeVisible();
+    await expect(dashboardPage.logsRows.first(), 'Logs table first row should be visible').toBeVisible();
   });
   test('Verify all filters are visible', async () => {
-    await expect(dashboardPage.startDateFilter).toBeVisible();
-    await expect(dashboardPage.endDateFilter).toBeVisible();
-    await expect(dashboardPage.serviceFilter).toBeVisible();
-    await expect(dashboardPage.statusFilter).toBeVisible();
-    await expect(dashboardPage.destinationFilter).toBeVisible();
-    await expect(dashboardPage.attemptsFilter).toBeVisible();
+    await expect(dashboardPage.startDateFilter, 'Start date filter should be visible').toBeVisible();
+    await expect(dashboardPage.endDateFilter, 'End date filter should be visible').toBeVisible();
+    await expect(dashboardPage.serviceFilter, 'Service filter should be visible').toBeVisible();
+    await expect(dashboardPage.statusFilter, 'Status filter should be visible').toBeVisible();
+    await expect(dashboardPage.destinationFilter, 'Destination filter should be visible').toBeVisible();
+    await expect(dashboardPage.attemptsFilter, 'Attempts filter should be visible').toBeVisible();
   });
   test('Verify initially 10 records are visible', async () => {
-    expect(await dashboardPage.getRowsCount()).toBe(10);
+    expect(await dashboardPage.getRowsCount(), 'Initial row count should be 10').toBe(10);
   });
   test('Verify that pagination works correctly', async () => {
     await dashboardPage.changePaginationSize(dashboardPage.paginationLimit25);
-    expect(await dashboardPage.getRowsCount()).toBe(25);
+    expect(await dashboardPage.getRowsCount(), 'Row count should be 25 after selecting pagination 25').toBe(25);
     await dashboardPage.changePaginationSize(dashboardPage.paginationLimit50);
-    expect(await dashboardPage.getRowsCount()).toBe(50);
+    expect(await dashboardPage.getRowsCount(), 'Row count should be 50 after selecting pagination 50').toBe(50);
     await dashboardPage.changePaginationSize(dashboardPage.paginationLimit100);
-    expect(await dashboardPage.getRowsCount()).toBe(100);
+    expect(await dashboardPage.getRowsCount(), 'Row count should be 100 after selecting pagination 100').toBe(100);
   });
   test('Verify that table contain all expected headers', async () => {
     const headers = await dashboardPage.getTableHeaders();
-    expect(headers).toEqual(['S. No', 'Date', 'Service', 'Destination', 'Status', 'Attempts']);
+    expect(headers, 'Table headers should match expected dashboard headers').toEqual(['S. No', 'Date', 'Service', 'Destination', 'Status', 'Attempts']);
   });
   test('Verify that previous button should be disabled on the first page and the next button should be disabled on the last page for the pagination table', async () => {
-    expect(dashboardPage.previousPage).toBeDisabled();
+    expect(dashboardPage.previousPage, 'Previous button should be disabled on first page').toBeDisabled();
     await dashboardPage.changePaginationSize(dashboardPage.paginationLimit100);
     await dashboardPage.goToLastPage();
-    await expect(dashboardPage.nextPage).toBeDisabled();
+    await expect(dashboardPage.nextPage, 'Next button should be disabled on last page').toBeDisabled();
   });
   test('Verify that service filter works correctly for sms service', async () => {
     await dashboardPage.applyFilter(dashboardPage.serviceFilter, 'sms');
     const serviceColumn = await dashboardPage.getInvalidColumnValues(dashboardPage.serviceColumn, 'sms');
-    expect(serviceColumn.length).toBe(0);
+    expect(serviceColumn.length, 'All rows should contain sms in service column').toBe(0);
   });
   test('Verify that service filter works correctly for email service', async () => {
     await dashboardPage.applyFilter(dashboardPage.serviceFilter, 'email');
     const serviceColumn = await dashboardPage.getInvalidColumnValues(dashboardPage.serviceColumn, 'email');
-    expect(serviceColumn.length).toBe(0);
+    expect(serviceColumn.length, 'All rows should contain email in service column').toBe(0);
   });
   test('Verify that service filter works correctly for slack service', async () => {
     await dashboardPage.applyFilter(dashboardPage.serviceFilter, 'slack');
     const serviceColumn = await dashboardPage.getInvalidColumnValues(dashboardPage.serviceColumn, 'slack');
-    expect(serviceColumn.length).toBe(0);
+    expect(serviceColumn.length, 'All rows should contain slack in service column').toBe(0);
   });
 
   test('Verify that status filter works correctly when applied for sent', async () => {
     await dashboardPage.applyFilter(dashboardPage.statusFilter, 'sent');
     const statusColumn = await dashboardPage.getInvalidColumnValues(dashboardPage.statusColumn, 'sent');
-    expect(statusColumn.length).toBe(0);
+    expect(statusColumn.length, 'All rows should contain sent in status column').toBe(0);
   });
   test('Verify that status filter works correctly when applied for failed', async () => {
     await dashboardPage.applyFilter(dashboardPage.statusFilter, 'failed');
     const statusColumn = await dashboardPage.getInvalidColumnValues(dashboardPage.statusColumn, 'failed');
-    expect(statusColumn.length).toBe(0);
+    expect(statusColumn.length, 'All rows should contain failed in status column').toBe(0);
   });
   test('Verify status filter works correctly when Pending filter applied', async () => {
     await dashboardPage.applyFilter(dashboardPage.statusFilter, 'pending');
     const statusColumn = await dashboardPage.getInvalidColumnValues(dashboardPage.statusColumn, 'pending');
-    expect(statusColumn.length).toBe(0);
+    expect(statusColumn.length, 'All rows should contain pending in status column').toBe(0);
   });
   test('Verify destination filter works correctly by email destination', async () => {
     await dashboardPage.applyFilter(dashboardPage.destinationFilter, 'karanasija');
     const destinationColumn = await dashboardPage.getInvalidDestinationValues('karanasija');
-    expect(destinationColumn.length).toBe(0);
+    expect(destinationColumn.length, 'All rows should contain karanasija in destination column').toBe(0);
   });
   test('Verify attempts filter works correctly when attempts is filtered by 0', async () => {
     await dashboardPage.applyFilter(dashboardPage.attemptsFilter, '0');
     const attemptsColumn = await dashboardPage.getInvalidColumnValues(dashboardPage.attemptsColumn, '0');
-    expect(attemptsColumn.length).toBe(0);
+    expect(attemptsColumn.length, 'All rows should contain 0 in attempts column').toBe(0);
   });
   test('Verify attempts filter works correctly when attempts is filtered by 1', async () => {
     await dashboardPage.applyFilter(dashboardPage.attemptsFilter, '1');
     const attemptsColumn = await dashboardPage.getInvalidColumnValues(dashboardPage.attemptsColumn, '1');
-    expect(attemptsColumn.length).toBe(0);
+    expect(attemptsColumn.length, 'All rows should contain 1 in attempts column').toBe(0);
   });
   test('Verify attempts filter works correctly when attempts is filtered by 2', async () => {
     await dashboardPage.applyFilter(dashboardPage.attemptsFilter, '2');
     const attemptsColumn = await dashboardPage.getInvalidColumnValues(dashboardPage.attemptsColumn, '2');
-    expect(attemptsColumn.length).toBe(0);
+    expect(attemptsColumn.length, 'All rows should contain 2 in attempts column').toBe(0);
   });
   test('Verify attempts filter works correctly when attempts is filtered by 3', async () => {
     await dashboardPage.applyFilter(dashboardPage.attemptsFilter, '3');
     const attemptsColumn = await dashboardPage.getInvalidColumnValues(dashboardPage.attemptsColumn, '3');
-    expect(attemptsColumn.length).toBe(0);
+    expect(attemptsColumn.length, 'All rows should contain 3 in attempts column').toBe(0);
   });
   test('Verify correct logs are displayed when status and service filter are applied', async () => {
     await dashboardPage.applyFilter(dashboardPage.serviceFilter, 'email');
     await dashboardPage.applyFilter(dashboardPage.statusFilter, 'sent');
     const serviceCols = await dashboardPage.getInvalidColumnValues(dashboardPage.serviceColumn, 'email');
     const statusCols = await dashboardPage.getInvalidColumnValues(dashboardPage.statusColumn, 'sent');
-    expect(serviceCols.length).toBe(0);
-    expect(statusCols.length).toBe(0);
+    expect(serviceCols.length, 'All rows should contain email in service column').toBe(0);
+    expect(statusCols.length, 'All rows should contain sent in status column').toBe(0);
   });
   test('Verify correct logs are displayed when status and destination filter are applied', async () => {
     await dashboardPage.applyFilter(dashboardPage.statusFilter, 'sent');
     await dashboardPage.applyFilter(dashboardPage.destinationFilter, 'karan');
     const statusCols = await dashboardPage.getInvalidColumnValues(dashboardPage.statusColumn, 'sent');
     const destinationCols = await dashboardPage.getInvalidDestinationValues('karan');
-    expect(statusCols.length).toBe(0);
-    expect(destinationCols.length).toBe(0);
+    expect(statusCols.length, 'All rows should contain sent in status column').toBe(0);
+    expect(destinationCols.length, 'All rows should contain karan in destination column').toBe(0);
   });
   test('Verify correct logs are displayed when destination and attempts filter are applied', async () => {
     await dashboardPage.applyFilter(dashboardPage.destinationFilter, 'karan');
     await dashboardPage.applyFilter(dashboardPage.attemptsFilter, '1');
     const destinationCols = await dashboardPage.getInvalidDestinationValues('karan');
     const attemptsCols = await dashboardPage.getInvalidColumnValues(dashboardPage.attemptsColumn, '1');
-    expect(destinationCols.length).toBe(0);
-    expect(attemptsCols.length).toBe(0);
+    expect(destinationCols.length, 'All rows should contain karan in destination column').toBe(0);
+    expect(attemptsCols.length, 'All rows should contain 1 in attempts column').toBe(0);
   });
   test('Verify the logs when all filters are applied', async () => {
     await dashboardPage.applyFilter(dashboardPage.serviceFilter, 'email');
@@ -131,10 +131,10 @@ test.describe('Dashboard page', () => {
     const statusCols = await dashboardPage.getInvalidColumnValues(dashboardPage.statusColumn, 'sent');
     const destinationCols = await dashboardPage.getInvalidDestinationValues('karanasija');
     const attemptsCols = await dashboardPage.getInvalidColumnValues(dashboardPage.attemptsColumn, '1');
-    expect(serviceCols.length).toBe(0);
-    expect(statusCols.length).toBe(0);
-    expect(destinationCols.length).toBe(0);
-    expect(attemptsCols.length).toBe(0);
+    expect(serviceCols.length, 'All rows should contain email in service column').toBe(0);
+    expect(statusCols.length, 'All rows should contain sent in status column').toBe(0);
+    expect(destinationCols.length, 'All rows should contain karanasija in destination column').toBe(0);
+    expect(attemptsCols.length, 'All rows should contain 1 in attempts column').toBe(0);
   });
   test.skip('Verify Date sorting by descending order @bug', async () => {
     await dashboardPage.changePaginationSize(dashboardPage.paginationLimit100);
@@ -142,14 +142,14 @@ test.describe('Dashboard page', () => {
     await dashboardPage.applySort(dashboardPage.dateSort);
     const values = await dashboardPage.getColumnValues(dashboardPage.dateColumn);
     const isSorted = dashboardPage.validateDateSorting(values, 'desc', dashboardPage.parseDate.bind(dashboardPage));
-    expect(isSorted).toBeTruthy();
+    expect(isSorted, 'Date column should be sorted in descending order').toBeTruthy();
   });
   test.skip('Verify Date sorting by ascending order @bug', async () => {
     await dashboardPage.changePaginationSize(dashboardPage.paginationLimit100);
     await dashboardPage.applySort(dashboardPage.dateSort);
     const values = await dashboardPage.getColumnValues(dashboardPage.dateColumn);
     const isSorted = dashboardPage.validateDateSorting(values, 'asc', dashboardPage.parseDate.bind(dashboardPage));
-    expect(isSorted).toBeTruthy();
+    expect(isSorted, 'Date column should be sorted in ascending order').toBeTruthy();
   });
   test('Verify Status sorting by descending order', async () => {
     await dashboardPage.applySort(dashboardPage.statusSort);
@@ -157,14 +157,14 @@ test.describe('Dashboard page', () => {
     await dashboardPage.changePaginationSize(dashboardPage.paginationLimit100);
     const values = await dashboardPage.getColumnValues(dashboardPage.statusColumn);
     const isSorted = dashboardPage.validateStringSorting(values, 'desc');
-    expect(isSorted).toBeTruthy();
+    expect(isSorted, 'Status column should be sorted in descending order').toBeTruthy();
   });
   test('Verify status sorting by ascending order', async () => {
     await dashboardPage.changePaginationSize(dashboardPage.paginationLimit100);
     await dashboardPage.applySort(dashboardPage.statusSort);
     const values = await dashboardPage.getColumnValues(dashboardPage.statusColumn);
     const isSorted = dashboardPage.validateStringSorting(values, 'asc');
-    expect(isSorted).toBeTruthy();
+    expect(isSorted, 'Status column should be sorted in ascending order').toBeTruthy();
   });
   test('Verify service sorting by descending order', async () => {
     await dashboardPage.changePaginationSize(dashboardPage.paginationLimit100);
@@ -172,30 +172,30 @@ test.describe('Dashboard page', () => {
     await dashboardPage.applySort(dashboardPage.serviceSort);
     const values = await dashboardPage.getColumnValues(dashboardPage.serviceColumn);
     const isSorted = dashboardPage.validateStringSorting(values, 'desc');
-    expect(isSorted).toBeTruthy();
+    expect(isSorted, 'Service column should be sorted in descending order').toBeTruthy();
   });
   test('Verify service sorting by ascending order', async () => {
     await dashboardPage.changePaginationSize(dashboardPage.paginationLimit100);
     await dashboardPage.applySort(dashboardPage.serviceSort);
     const values = await dashboardPage.getColumnValues(dashboardPage.serviceColumn);
     const isSorted = dashboardPage.validateStringSorting(values, 'asc');
-    expect(isSorted).toBeTruthy();
+    expect(isSorted, 'Service column should be sorted in ascending order').toBeTruthy();
   });
   test('Verify invalid service filter does show any records', async () => {
     await dashboardPage.applyFilter(dashboardPage.serviceFilter, '@@');
-    expect(dashboardPage.logsRows).toHaveText('No Data Found');
+    expect(dashboardPage.logsRows, 'Service filter should show no data found message').toHaveText('No Data Found');
   });
   test('Verify invalid status filter does not show any records', async () => {
     await dashboardPage.applyFilter(dashboardPage.statusFilter, '@@');
-    expect(dashboardPage.logsRows).toHaveText('No Data Found');
+    expect(dashboardPage.logsRows, 'Status filter should show no data found message').toHaveText('No Data Found');
   });
   test('Verify invalid attempts filter does not show any records', async () => {
     await dashboardPage.applyFilter(dashboardPage.attemptsFilter, '@@');
-    expect(dashboardPage.logsRows).toHaveText('No Data Found');
+    expect(dashboardPage.logsRows, 'Attempts filter should show no data found message').toHaveText('No Data Found');
   });
   test('Verify invalid destination filter does not show any records', async () => {
     await dashboardPage.applyFilter(dashboardPage.destinationFilter, '@@');
-    expect(dashboardPage.logsRows).toHaveText('No Data Found');
+    expect(dashboardPage.logsRows, 'Destination filter should show no data found message').toHaveText('No Data Found');
   });
   
   
