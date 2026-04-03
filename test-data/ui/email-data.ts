@@ -13,14 +13,14 @@ export const EmailData: EmailDataSchema = {
     },
 
     multiple: {
-      validFiles: [file('SamplePDF.pdf'), file('two-truths.png'), file('sample.exe')],
+      validFiles: [file('SamplePDF.pdf'), file('two-truths.png')],
 
       duplicateFiles: [file('SamplePDF.pdf'), file('SamplePDF.pdf')],
 
       moreThanMaxFiles: [
         file('SamplePDF.pdf'),
         file('two-truths.png'),
-        file('sample.exe'),
+        file('SamplePPT.pptx'),
         file('empty.txt'),
         file('TestDoc.docx'),
         file('SamplePDF.pdf'),
