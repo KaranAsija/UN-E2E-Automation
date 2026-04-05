@@ -3,7 +3,7 @@ import FormData from "form-data";
 import axios, { AxiosResponse } from 'axios';
 import path from 'path';
 import { APIRequestContext, APIResponse, expect } from '@playwright/test';
-import { PresignedUrl,  PreSignedUrlWrapper, DeliveryStatusResponse} from '../types/email-api-types'
+import { PresignedUrl,  PreSignedUrlWrapper, DeliveryStatusResponse} from '../types/email-api-types';
 export class EmailApiService  {
     private request: APIRequestContext;
     private headers: Record<string, string>;
