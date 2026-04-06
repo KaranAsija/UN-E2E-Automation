@@ -20,12 +20,22 @@ export class SlackPage {
     this.failureToast = page.locator('div[style*="position: fixed"][style*="z-index: 9999"]:has-text("Invalid Slack channel ID: ")');
   }
 
-  async goto(): Promise<void> { // goto function name can be changed to avoid confusion like navigate()
+  async goto(): Promise<void> { 
     await this.page.goto('/services/slack');
   }
 
   async maxTenRecords(): Promise<Locator> {
     const dataRows = this.historyRows.filter({ hasText: /(Sent|Failed|Processing|Pending)/ });
     return dataRows as any;
+  }
+
+  async composeMessage(channelId: string, message: string): Promise<void> {
+    await this.channelIdInput.fill(channelId);
+    await this.messageInput.fill(message);
+  }
+
+  async sendMessage(channelId: string, message: string): Promise<void> {
+    await this.composeMessage(channelId, message);
+    await this.sendBtn.click();
   }
 }

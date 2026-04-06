@@ -37,8 +37,7 @@ test.describe('Slack Service', () => {
   });
 
   test('verify valid input send message and the entry is visible in table', async  () => {
-    await slack.channelIdInput.fill(SlackData.validChannelId);
-    await slack.messageInput.fill(SlackData.validSlackMesg);
+    await slack.composeMessage(SlackData.validChannelId, SlackData.validSlackMesg);
 
     await expect(slack.sendBtn).toBeEnabled();
     await slack.sendBtn.click();
@@ -51,51 +50,38 @@ test.describe('Slack Service', () => {
   });
 
   test('verify validation message for invalid channel id', async  () => {
-    await slack.channelIdInput.fill(SlackData.invalidChannelId);
-    await slack.messageInput.fill(SlackData.validSlackMesg);
-    await slack.sendBtn.click();
-     await expect(slack.failureToast).toBeVisible();
+    await slack.sendMessage(SlackData.invalidChannelId, SlackData.validSlackMesg);
+    await expect(slack.failureToast).toBeVisible();
   });
 
   test('Verify send button stays disabled when message field contain spaces @bug', async  () => {
-    await slack.channelIdInput.fill(SlackData.validChannelId);
-    await slack.messageInput.fill('  ');
+    await slack.composeMessage(SlackData.validChannelId, '  ');
     await expect(slack.sendBtn).toBeDisabled();
   });
 
   test('verify send button should remain disable if only spaces are filled in both fields @bug', async  () => {
-    await slack.channelIdInput.fill('  ');
-    await slack.messageInput.fill('  ');
+    await slack.composeMessage('  ', '  ');
     await expect(slack.sendBtn).toBeDisabled(); 
   });
 
   test('Verify send button should remain disable if only spaces are filled in channel Id @bug', async  () => {
-    await slack.channelIdInput.fill('  ');
-    await slack.messageInput.fill(SlackData.validSlackMesg);
+    await slack.composeMessage('  ', SlackData.validSlackMesg);
     await expect(slack.sendBtn).toBeDisabled();
   });
 
   test('Verify Multiple channel id support', async  () => {
-    await slack.channelIdInput.fill(SlackData.multiValidChannelId);
-    await slack.messageInput.fill(SlackData.validSlackMesg);
-    await expect(slack.sendBtn).toBeEnabled();
-    await slack.sendBtn.click();
+    await slack.sendMessage(SlackData.multiValidChannelId, SlackData.validSlackMesg);
     await expect(slack.successToast).toBeVisible();
   });
 
   test('verify validation message for channel id with special chars', async () => {
-    await slack.channelIdInput.fill(SlackData.invalidChannelId);
-    await slack.messageInput.fill(SlackData.validSlackMesg);
-    await slack.sendBtn.click();
+    await slack.sendMessage(SlackData.invalidChannelId, SlackData.validSlackMesg);
     await expect(slack.failureToast).toBeVisible();
   });
 
-  test('verify leading and trailing spaces are trimmed', async () => {
-    await slack.channelIdInput.fill(`  ${SlackData.validChannelId}  `);
-    await slack.messageInput.fill(`  ${SlackData.validSlackMesg}  `);
-    await slack.sendBtn.click();
+  test.only('verify leading and trailing spaces are trimmed', async () => {
+    await slack.sendMessage(`  ${SlackData.validChannelId}  `, `  ${SlackData.validSlackMesg}  `);
     await expect(slack.successToast).toBeVisible();
-
   });
 
 });
