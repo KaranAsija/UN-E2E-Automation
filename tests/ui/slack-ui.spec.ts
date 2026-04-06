@@ -9,7 +9,7 @@ test.describe('Slack Service', () => {
   test.beforeEach(async ({ page }) => {
     const pom = new PomManager(page);
     slack = pom.slackPage;
-    await slack.goto();
+    await slack.goToSlackPage();
   });
 
   test('Verify that slack page is accessible with fields visible and send button disabled ', async () => {
