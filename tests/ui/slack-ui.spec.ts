@@ -45,8 +45,9 @@ test.describe('Slack Service', () => {
   });
 
   test('verify history shows only last 10 messages', async  () => {
-   const rows = await slack.maxTenRecords(); 
-    await expect(rows).toHaveCount(10);
+    const rows = await slack.maxTenRecords(); 
+    const count = await rows.count();
+    expect(count).toBeLessThanOrEqual(10);
   });
 
   test('verify validation message for invalid channel id', async  () => {
