@@ -1,8 +1,9 @@
 import { SlackTestData } from '../../types/slack-types';
+import { requireEnv } from '../../config/properties';
 
 export const SlackData: SlackTestData = {
-  validChannelId: process.env.VALID_CHANNEL_ID1 || '',
-  multiValidChannelId: `${process.env.VALID_CHANNEL_ID1}, ${process.env.VALID_CHANNEL_ID2}`,
+  validChannelId: requireEnv('VALID_CHANNEL_ID1'),
+  multiValidChannelId: `${requireEnv('VALID_CHANNEL_ID1')}, ${requireEnv('VALID_CHANNEL_ID2')}`,
   invalidChannelId: 'AAAAA8769QE',
   validSlackMesg: 'Test'
 };
