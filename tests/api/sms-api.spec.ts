@@ -2,7 +2,7 @@ import { test, expect } from '../../fixtures/api/base-test';
 import { SmsApiService } from '../../services/sms-api-services';
 import { smsPayload } from '../../test-data/api/sms-api-data';
 import { deliveryStatusResponseSchema, errorResponseSchema } from '../../schemas/common-schema';
-import { smsAcceptedResponseSchema } from '../../schemas/sms-schema'
+import { smsAcceptedResponseSchema } from '../../schemas/sms-schema';
 import { validateSchema } from '../../utils/schema-validator';
 
 
