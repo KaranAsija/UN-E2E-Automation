@@ -16,6 +16,7 @@ export class EmailPage {
   readonly previewTab: Locator;
   readonly editorTab: Locator;
   readonly preview: Locator;
+  readonly editor: Locator;
 
 
   // attachments
@@ -43,7 +44,8 @@ export class EmailPage {
     // Initialize tab locators
     this.previewTab = page.getByRole('button', { name: 'Preview' });
     this.editorTab = page.getByRole('button', { name: 'Editor' });
-    this.preview =  page.getByTitle('email-preview')
+    this.preview =  page.getByTitle('email-preview');
+    this.editor = page.locator("//body/div[@id='root']/div[@class='MuiBox-root css-1yeiifd']/main[@class='MuiBox-root css-3jidbx']/div/div[1]");
 
 
     // Initialize attachment locators
