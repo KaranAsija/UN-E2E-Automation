@@ -2,7 +2,7 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-function requireEnv(name: string): string {
+export function requireEnv(name: string): string {
   const value = process.env[name];
 
   if (!value) {
@@ -19,5 +19,11 @@ export function getCredentials() {
 return {
 username: requireEnv('USERNAME'),
 password: requireEnv('PASSWORD'),
+};
+}
+export function getSlackConfig() {
+return {
+validChannelId1: requireEnv('VALID_CHANNEL_ID1'),
+validChannelId2: requireEnv('VALID_CHANNEL_ID2'),
 };
 }

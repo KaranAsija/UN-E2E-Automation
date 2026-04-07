@@ -1,0 +1,249 @@
+Test Case ID,Test Case Description,API Endpoint,HTTP Request,Test Steps,Test Data,Expected / Response Code,Expected Result
+TC_EMAIL_001,"Verify that the system accepts a valid email 
+notification request.",/notify,POST,"1. Send a POST request to /notify with valid email 
+payload and X-Client-Id header.","{ ""service"": ""email"", 
+ ""subject"": ""Welcome to Our Platform"",
+ ""body"": ""Dear User,Thank you for signing
+  up."", 
+ ""fromEmail"": ""noreply@example.com"", 
+ ""destination"":""user@example.com"", 
+}",202 Accepted,"The system should accept the email request and return a 
+unique messageId."
+TC_EMAIL_002,"Verify that email request is stored in the system for
+tracking.",/notify,POST,"1. Submit a valid email request.
+2. Retrieve the notification record using messageId.","{ ""service"": ""email"", 
+ ""subject"": ""Welcome to Our Platform"",
+ ""body"": ""Dear User,Thank you for signing
+  up."", 
+ ""fromEmail"": ""noreply@example.com"", 
+ ""destination"":""user@example.com"",
+}",202 Accepted,"The system should store the email notification details in the 
+database."
+TC_EMAIL_003,"Verify that the email notification request is queued
+for asynchronous processing.",/notify,POST,"1. Submit a valid email request.
+2. Check the email queue in RabbitMQ.","{ ""service"": ""email"", 
+ ""subject"": ""Welcome to Our Platform"",
+ ""body"": ""Dear User,Thank you for signing
+  up."", 
+ ""fromEmail"": ""noreply@example.com"", 
+ ""destination"":""user@example.com"", 
+}",202 Accepted,"The system should place the email request into the message 
+queue for processing."
+TC_EMAIL_004,"Verify that the Email service picks the email request 
+from the queue.",/notify,POST,"1. Submit a valid email request.
+2. Monitor the message queue status.","{ ""service"": ""email"", 
+  ""subject"": ""Welcome to Our Platform"",
+  ""body"": ""Dear User,Thank you for signing
+  up."", 
+  ""fromEmail"": ""noreply@example.com"", 
+  ""destination"":""user@example.com"", 
+}",202 Accepted,"The Email service should retrieve the email request from the 
+queue for processing."
+TC_EMAIL_005,"Verify that the system updates the email request 
+status when processing starts and increase the 
+attempt count.",/notify,POST,"1. Submit a valid email request.
+2. Check the notification status in the database.","{ ""service"": ""email"", 
+ ""subject"": ""Welcome to Our Platform"",
+ ""body"": ""Dear User,Thank you for signing
+  up."", 
+ ""fromEmail"": ""noreply@example.com"", 
+ ""destination"":""user@example.com"", 
+}",202 Accepted,"The system should update the email notification status to 
+processing and indicate that it is being processed and also 
+increment the attempt count."
+TC_EMAIL_006,"Verify that the email is delivered successfully to the 
+recipient.",/notify,POST,"1. Submit a valid email request.
+2. Check the receipient mailbox.","{ ""service"": ""email"", 
+ ""subject"": ""Welcome to Our Platform"",
+ ""body"": ""Dear User,Thank you for signing
+  up."", 
+ ""fromEmail"": ""noreply@example.com"", 
+ ""destination"":""user@example.com"", 
+}",202 Accepted,"The recipient should receive the email with the correct subject, 
+content, and sender address."
+TC_EMAIL_007,"Verify that email notification status is updated after 
+successful delivery.",/notify,POST,"1. After email delivery, check the notification status 
+in database.","{ ""service"": ""email"", 
+ ""subject"": ""Welcome to Our Platform"",
+ ""body"": ""Dear User,Thank you for signing
+  up."", 
+ ""fromEmail"": ""noreply@example.com"", 
+ ""destination"":""user@example.com"", 
+}",202 Accepted,The system should mark the email notification status as sent.
+TC_EMAIL_008,"Verify that processed email is not reprocessed 
+again.",/notify,POST,"1. After successful delivery, check the email queue.","{ ""service"": ""email"", 
+ ""subject"": ""Welcome to Our Platform"",
+ ""body"": ""Dear User,Thank you for signing
+  up."", 
+ ""fromEmail"": ""noreply@example.com"", 
+ ""destination"":""user@example.com"", 
+}",202 Accepted,"The email request should be completed and should not be 
+processed again."
+TC_EMAIL_009,"Verify that the system allows sending an email to 
+multiple recipients.",/notify,POST,"1. Send a POST request to /notify with multiple 
+email addresses in the destination field.","{ ""service"":""email"",
+  ""subject"": ""Group Update"", 
+  ""body"":""Hello team"", 
+  ""fromEmail"":""noreply@example.com"",
+  ""destination"":""user1@example.com,
+    user2@example.com""
+ }",202 Accepted,"The system should accept the request and generate a unique 
+messageId for the email."
+TC_EMAIL_010,"Verify that the system supports multiple valid 
+requests in succession.",/notify,POST,"1. Send multiple valid email requests one after 
+another.","{
+  ""service"": ""email"",
+  ""subject"": ""Group Update"",
+  ""body"": ""Hello team"",
+  ""fromEmail"": ""noreply@example.com"",
+  ""destination"": ""user1@example.com,user2@example.com""
+},
+{
+  ""service"": ""email"",
+  ""subject"": ""Group Update"",
+  ""body"": ""Hello team"",
+  ""fromEmail"": ""noreply@example.com"",
+  ""destination"": ""user2@example.com,user2@example.com""
+},
+{
+  ""service"": ""email"",
+  ""subject"": ""Group Update"",
+  ""body"": ""Hello team"",
+  ""fromEmail"": ""noreply@example.com"",
+  ""destination"": ""user3@example.com,user2@example.com""
+},
+
+",202 Accepted,"The system should accept all requests and generate unique 
+messageIds for each."
+TC_EMAIL_011,"Verify that the system supports sending email to 
+To, CC and BCC recipients.",/notify,POST,"1. Send a POST request to /notify with valid email 
+payload including CC and BCC and X-Client-Id
+header.","{ ""service"": ""email"",
+  ""subject"": ""Welcome Email"",
+ ""body"": ""Hello user, welcome to our 
+  service."",
+  ""fromEmail"":""noreply@example.com"",
+ ""destination"":""user@example.com"",
+  ""cc"":""ccuser@example.com"",
+  ""bcc"":""bccuser@example.com"" 
+}",202 Accepted,"The system should accept the email request and successfully 
+deliver the email to the To, CC and BCC recipients."
+TC_EMAIL_012,"Verify that the system supports sending an email to 
+multiple recipients including To, CC, and BCC 
+together.",/notify,POST,"1. Send a POST request to /notify with valid email 
+payload including multiple destination emails, CC 
+and BCC.","{ ""service"":""email"",
+ ""subject"":""Welcome Email"",
+ ""body"":""Hello user, welcome to our service."",
+ ""fromEmail"":""noreply@example.com"",
+ ""destination"":""user1@example.com,
+user2@example.com"", 
+""cc"":""ccuser@example.com,
+cc2user@gmail.com"",
+ ""bcc"":""bccuser@example.com,
+bcc2user@gmail.com"" 
+}",202 Accepted,"The system should accept the request and successfully 
+process the email for all To, CC, and BCC recipients."
+TC_EMAIL_013,"Verify that the system rejects a request when 
+X-Client-Id header is missing.",/notify,POST,"1. Send a POST request without the X-Client-Id 
+header.","{ ""service"":""email"",
+ ""subject"":""Welcome"",
+ ""body"":""Hello user"",
+ ""fromEmail"":""noreply@example.com"",
+ ""destination"":""user@example.com"" 
+}",400 Bad Request,"The system should reject the request indicating missing client
+ identification."
+TC_EMAIL_014,"Verify that the system rejects an email request 
+when the service field value is not in lowercase.",/notify,POST,"1. Send a POST request to /notify with service 
+value in incorrect letter case. (anything other than
+ lowercase)","{ ""service"":""Email"",
+ ""subject"":""Welcome"",
+ ""body"":""Hello user"",
+ ""fromEmail"":""noreply@example.com"",
+ ""destination"":""user@example.com""
+ }",400 Bad Request,"The system should reject the request with a validation error 
+indicating that the service value is invalid and must be 
+lowercase email."
+TC_EMAIL_015,"Verify that the system rejects an email request 
+when the service field is missing.",/notify,POST,"1. Send a POST request to /notify without the 
+service field.","{ ""subject"":""Welcome"", 
+""body"":""Hello user"",
+ ""fromEmail"":""noreply@example.com"",
+ ""destination"":""user@example.com""
+ }",400 Bad Request,"The system should reject the request and return a validation 
+error indicating that the service field is required."
+TC_EMAIL_016,"Verify that the system rejects a request with an 
+unsupported service value.",/notify,POST,"1. Send a POST request with an invalid service 
+value.","{ ""service"":""push"", 
+""subject"":""Welcome"",
+ ""body"":""Hello user"",
+ ""fromEmail"":""noreply@example.com"",
+ ""destination"":""user@example.com""
+ }",400 Bad Request,"The system should reject the request with an error indicating 
+an invalid service type."
+TC_EMAIL_017,"Verify system behavior when the subject field is 
+missing for an email notification request.",/notify,POST,"1. Send a POST request to /notify without the 
+subject field.","{ ""service"":""email"",
+ ""body"":""Hello user"",
+ ""fromEmail"":""noreply@example.com"",
+ ""destination"":""user@example.com"" 
+}",202 Accepted,"The system should accept the email request even if the 
+subject is missing and process the email notification 
+successfully."
+TC_EMAIL_018,"Verify system behavior when the body field is 
+missing for an email notification request.",/notify,POST,"1. Send a POST request to /notify without the body 
+field.","{ ""service"":""email"",
+ ""subject"":""Welcome"",
+ ""fromEmail"":""noreply@example.com"",
+ ""destination"":""user@example.com"" 
+}",202 Accepted,"The system should accept the email request even if the body
+is missing and process the email notification successfully."
+TC_EMAIL_019,"Verify that the system rejects an email request with
+invalid sender email format.",/notify,POST,"1. Send an email request with an invalid fromEmail
+ value.","{ ""service"":""email"",
+ ""subject"":""Welcome"",
+ ""body"":""Hello user"",
+ ""fromEmail"":""invalid-email"",
+ ""destination"":""user@example.com"" 
+}",400 Bad Request,"The system should reject the request with a validation error 
+indicating an invalid sender email format."
+TC_EMAIL_020,"Verify that the system rejects an email request with
+invalid destination email format.",/notify,POST,"1. Send an email request with an invalid destination
+ value.","{ ""service"":""email"",
+ ""subject"":""Welcome"",
+ ""body"":""Hello user"",
+ ""fromEmail"":""noreply@example.com"",
+ ""destination"":""user@com"" 
+}",400 Bad Request,"The system should reject the request with a validation error 
+indicating invalid destination email format."
+TC_EMAIL_021,"Verify that the system handles duplicate email 
+addresses in the destination field.",/notify,POST,"1. Send a POST request to /notify with duplicate 
+email addresses in the destination field.","{ ""service"":""email"",
+ ""subject"":""Group Update"",
+ ""body"":""Hello team"",
+ ""fromEmail"":""noreply@example.com"",
+ ""destination"":""user@example.com,
+user@example.com""
+ }",202 Accepted,"The system should accept the request and ensure that 
+duplicate email addresses do not result in duplicate email 
+delivery."
+TC_EMAIL_022,"Verify that the system rejects an email request 
+when message field is provided.",/notify,POST,"1. Send an email request including the message 
+field.","{ ""service"":""email"",
+ ""message"":""Hello"",
+ ""subject"":""Welcome"",
+ ""body"":""Hello user"",
+ ""fromEmail"":""noreply@example.com"",
+ ""destination"":""user@example.com"" 
+}",400 Bad Request,"The system should reject the request with a validation error 
+indicating that message is not allowed for email service."
+TC_EMAIL_023,"Verify that the system handles additional 
+unsupported fields in the email request payload.",/notify,POST,"1. Send a POST request to /notify with valid email 
+payload and an additional unsupported field.","{ ""service"":""email"",
+ ""subject"":""Welcome"",
+ ""body"":""Hello user"",
+ ""fromEmail"":""noreply@example.com"",
+ ""destination"":""user@example.com"",
+ ""priority"":""high""
+ }",202 Accepted,"The system should ignore the unsupported field and process 
+the email request successfully."

@@ -1,9 +1,65 @@
-
-# Playwright
+# =========================
+# Dependencies
+# =========================
 node_modules/
+
+# =========================
+# TypeScript build output
+# =========================
+dist/
+build/
+*.js.map
+*.d.ts.map
+
+# =========================
+# Playwright artifacts
+# =========================
 /test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# =========================
+# Environment variables
+# =========================
 .env
+.env.local
+.env.*.local
+
+# =========================
+# OS generated files
+# =========================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# =========================
+# IDE / Editor files
+# =========================
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# =========================
+# Logs
+# =========================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# =========================
+# Coverage
+# =========================
+coverage/
+.nyc_output/
+storageState.json
