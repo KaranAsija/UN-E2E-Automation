@@ -37,29 +37,29 @@ export class DashboardPage {
   readonly previousPage: Locator;
   constructor(page: Page) {
     this.page = page;
-    // filter
+    // Initialize filter locators
     this.startDateFilter = page.locator('#_r_2_');
     this.endDateFilter = page.locator('#_r_4_');
     this.serviceFilter = page.locator('#_r_6_');
     this.statusFilter = page.locator('#_r_7_');
     this.destinationFilter = page.locator('#_r_8_');
     this.attemptsFilter = page.locator('#_r_9_');
-    // sorting
+    // Initialize sorting locators
     this.dateSort = page.locator("//span[normalize-space()='Date']");
     this.statusSort = page.locator("//span[@role='button'][normalize-space()='Status']");
     this.serviceSort = page.locator("//span[@role='button'][normalize-space()='Service']");
     this.destinationSort = page.locator("//span[@role='button'][normalize-space()='Destination']");
-    // table
+    // Initialize table structure locators
     this.logsTable = page.locator('.MuiTable-root');
     this.logsColumns = page.locator('thead tr th');
     this.logsRows = page.locator('tbody tr');
-    // columns
+    // Initialize column-specific locators
     this.serviceColumn = page.locator('tbody tr td:nth-child(3)');
     this.statusColumn = page.locator('tbody tr td:nth-child(5)');
     this.destinationColumn = page.locator('tbody tr td:nth-child(4)');
     this.dateColumn = page.locator('tbody tr td:nth-child(2)');
     this.attemptsColumn = page.locator('tbody tr td:nth-child(6)');
-    // pagination
+    // Initialize pagination locators
     this.paginationLimit25 = page.locator('//li[@data-value="25"]');
     this.paginationLimit50 = page.locator('//li[@data-value="50"]');
     this.paginationLimit100 = page.locator('//li[@data-value="100"]');
@@ -67,12 +67,13 @@ export class DashboardPage {
     this.nextPage = page.getByRole('button', { name: 'Go to next page' });
     this.previousPage = page.getByRole('button', { name: 'Go to previous page' });
   }
+  // Navigates to dashboard page and waits until page loads completely
   async navigateToDashboardPage(){
     await this.page.goto('/dashboard');
     // await ensureAuthenticated(this.page);
     await this.page.waitForURL('/dashboard');
   }
-  // Remove ordinal suffix (st, nd, rd, th) in the date
+  // Converts dashboard date string into valid JS Date object after removing ordinal suffix
   parseDate(dateStr: string): Date {
     if (!dateStr) throw new Error('Empty date');
 
@@ -85,10 +86,11 @@ export class DashboardPage {
     }
     return parsed;
   }
-  // get values of a particular column 
+  // Retrieves all text values from a given column locator
   async getColumnValues(column: Locator): Promise<string[]> {
     return await column.allTextContents();
   }
+  // Navigates through pagination until last page is reached
   async goToLastPage(): Promise<void> {
     while (true) {
       const isNextDisabled = await this.nextPage.isDisabled();
@@ -96,26 +98,29 @@ export class DashboardPage {
       await this.nextPage.click();
     }
   }
+  // Applies sorting on specified column and waits for table reload
   async applySort(locator: Locator): Promise<void> {
     await locator.click();
     await this.waitForTableToLoad();
   }
+  // Applies filter value and expands pagination size to capture maximum dataset
   async applyFilter(locator: Locator, value: string): Promise<void> {
     await locator.fill(value);
     await this.changePaginationSize(this.paginationLimit100);
     await this.waitForTableToLoad();
   }
+  // Changes pagination size and waits until updated table loads
   async changePaginationSize(pageSize: Locator): Promise<void> {
     await this.paginationLimit.click();
     await pageSize.click();
     await this.waitForTableToLoad();
   }
-  // get the total rows of the pagination table
+  // Returns number of visible rows in logs table
   async getRowsCount(): Promise<number> {
     await this.waitForTableToLoad();
     return await this.logsRows.count();
   }
-  // get the column values
+  // Retrieves all table header column names
   async getTableHeaders(): Promise<string[]> {
     return await this.logsColumns.allTextContents();
   }
@@ -123,7 +128,7 @@ export class DashboardPage {
   async waitForTableToLoad(): Promise<void> {
     await this.logsRows.first().waitFor({ state: 'visible' });
   }
-  //get values other than what is applied on the filter
+  // Returns column values that do NOT match applied filter condition
   async getInvalidColumnValues(column: Locator, expected: string): Promise<string[]> {
     const invalid: string[] = [];
     while (true) {
@@ -139,7 +144,7 @@ export class DashboardPage {
     }
     return invalid;
   }
-  // get values other than what is applied on destination filter
+  // Returns destination values that do NOT match applied destination filter
   async getInvalidDestinationValues(expected: string): Promise<string[]> {
     const invalid: string[] = [];
     while (true) {
@@ -157,7 +162,7 @@ export class DashboardPage {
     }
     return invalid;
   }
-  // validate the sorting 
+  // Validates alphabetical sorting order for string-based columns
 validateStringSorting(values: string[], order: 'asc' | 'desc' = 'asc'): boolean {
   const extractStatus = (str: string) => {
     return str
@@ -181,6 +186,7 @@ validateStringSorting(values: string[], order: 'asc' | 'desc' = 'asc'): boolean 
 
   return true;
 }
+// Validates chronological sorting order for date column values
 validateDateSorting(values: string[], order = 'desc', parseDate: (value: string) => Date): boolean {
   for (let i = 0; i < values.length - 1; i++) {
     const current = parseDate(values[i]).getTime();
