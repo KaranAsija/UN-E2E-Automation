@@ -48,7 +48,7 @@ export class EmailPage {
     //tabs
     this.previewTab = page.getByRole('button', { name: 'Preview' });
     this.editorTab = page.getByRole('button', { name: 'Editor' });
-    this.preview = page.locator("//body/div[@id='root']/div[@class='MuiBox-root css-1yeiifd']/main[@class='MuiBox-root css-3jidbx']/div/div/div[2]/div[1]");
+    this.preview =  page.getByTitle('email-preview')
 
     //toolbar locators
     this.boldButton = page.getByRole('button', { name: 'B' });
