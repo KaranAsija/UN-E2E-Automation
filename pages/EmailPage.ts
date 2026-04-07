@@ -45,7 +45,7 @@ export class EmailPage {
     this.previewTab = page.getByRole('button', { name: 'Preview' });
     this.editorTab = page.getByRole('button', { name: 'Editor' });
     this.preview =  page.getByTitle('email-preview');
-    this.editor = page.locator("//div[@id='root']/div[@class='MuiBox-root css-1yeiifd']/main[@class='MuiBox-root css-3jidbx']/div/div[1]");
+    this.editor = page.locator(".ProseMirror");
 
 
     // Initialize attachment locators
