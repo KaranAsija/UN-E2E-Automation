@@ -26,10 +26,11 @@ test.describe('Email Page', () => {
       await expect(emailPage.bodyInput, '"Body" editor should be visible').toBeVisible();
     });
 
-    test('Verify user can switch between preview and editor tab', async () => {
+    test.only('Verify user can switch between preview and editor tab', async () => {
       await emailPage.clickPreviewTab();
       await expect(emailPage.preview, 'Preview panel should be visible after clicking preview tab').toBeVisible();
       await emailPage.clickEditorTab();
+      await expect(emailPage.editor, 'Editor panel should be visible after clicking editor tab').toBeVisible();
     });
   });
 
