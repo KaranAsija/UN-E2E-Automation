@@ -17,12 +17,6 @@ export class EmailPage {
   readonly editorTab: Locator;
   readonly preview: Locator;
 
-  // toolbar locators
-  readonly boldButton: Locator;
-  readonly italicButton: Locator;
-  readonly underlineButton: Locator;
-  readonly bulletListButton: Locator;
-  readonly numberListButton: Locator;
 
   // attachments
   readonly attachFileButton: Locator;
@@ -37,6 +31,7 @@ export class EmailPage {
 
   constructor(page: Page) {
     this.page = page;
+    // Initialize input field locators
     this.fromInput = page.locator('#from');
     this.toInput = page.locator('#to');
     this.ccInput = page.locator('#cc');
@@ -45,23 +40,18 @@ export class EmailPage {
     this.bodyInput = page.locator('.ProseMirror');
     this.sendButton = page.getByRole('button', {name: 'Send'});
 
-    //tabs
+    // Initialize tab locators
     this.previewTab = page.getByRole('button', { name: 'Preview' });
     this.editorTab = page.getByRole('button', { name: 'Editor' });
     this.preview =  page.getByTitle('email-preview')
 
-    //toolbar locators
-    this.boldButton = page.getByRole('button', { name: 'B' });
-    this.italicButton = page.getByRole('button', { name: 'I' });
-    this.underlineButton = page.getByRole('button', { name: 'U' });
-    this.bulletListButton = page.locator('button', { hasText: '• List' });
-    this.numberListButton = page.locator('button', { hasText: '1. List' });
 
-    // attachments
+    // Initialize attachment locators
     this.attachFileButton = page.locator('.attach-btn');
     this.removeFileButton = page.locator('.remove-btn');
     this.attachedFiles = page.locator('.attach-item');
-    //toast
+
+    // Initialize toast message locators
     this.successToast = page.locator(
       'div[style*="position: fixed"][style*="z-index: 9999"]:has-text("Notification request accepted and queued.")'
     );
@@ -75,25 +65,27 @@ export class EmailPage {
       'div[style*="position: fixed"][style*="z-index: 9999"]:has-text("Failed to upload attachments")'
     );
   }
-  //navigate to email page
+  
+  // Navigates to the Email Editor page and ensures user is authenticated
   async navigateToEmailPage(): Promise<void> {
     await this.page.goto('/services/email-editor');
     await ensureAuthenticated(this.page);
     await this.page.waitForURL('/services/email-editor');
   }
-
+// Clicks the Send button to submit the email request
   async clickSendButton() {
     await this.sendButton.click();
   }
-  // fill input fields
+  // Generic helper to fill any input field using its locator
   async fillField(locator: Locator, value: string): Promise<void> {
     await locator.fill(value);
   }
+  // Composes and sends email using payload data
   async sendEmail(payload: EmailPayload): Promise<void> {
     await this.composeEmail(payload);
     await this.clickSendButton();
   };
-  
+  // Fills email form fields conditionally based on payload values
   async composeEmail(payload: EmailPayload) {
     const { from, to, cc, bcc, subject, body, attachments } = payload;
     if (from !== undefined) {
@@ -118,15 +110,19 @@ export class EmailPage {
       await this.uploadFiles(attachments);
     }
   }
+  // Switches UI to Preview tab
   async clickPreviewTab(): Promise<void> {
     await this.previewTab.click();
   }
+  // Switches UI back to Editor tab
   async clickEditorTab(): Promise<void> {
     await this.editorTab.click();
   }
+  // Uploads one or multiple attachment files
   async uploadFiles(filePaths: string[]): Promise<void>{
     await this.attachFileButton.setInputFiles(filePaths);
   }
+  // Removes selected attachments based on their index positions
   async removeAttachedFiles(fileIndexes: number[]): Promise<void> {
     const sortedIndexes = [...fileIndexes].sort((a, b) => b - a);
     for (const index of sortedIndexes) {
