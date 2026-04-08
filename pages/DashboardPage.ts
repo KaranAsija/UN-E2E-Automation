@@ -17,7 +17,6 @@ export class DashboardPage {
   readonly destinationSort: Locator;
 
   // table
-  readonly logsTable: Locator;
   readonly logsColumns: Locator;
   readonly logsRows: Locator;
 
@@ -45,24 +44,25 @@ export class DashboardPage {
     this.destinationFilter = page.locator('#_r_8_');
     this.attemptsFilter = page.locator('#_r_9_');
     // Initialize sorting locators
-    this.dateSort = page.locator("//span[normalize-space()='Date']");
-    this.statusSort = page.locator("//span[@role='button'][normalize-space()='Status']");
-    this.serviceSort = page.locator("//span[@role='button'][normalize-space()='Service']");
-    this.destinationSort = page.locator("//span[@role='button'][normalize-space()='Destination']");
+    this.dateSort = page.getByRole('button', { name: 'Date' })
+    this.statusSort = page.getByRole('button', { name: 'Status' });
+    this.serviceSort = page.locator('th').getByRole('button', { name: 'Service' });
+    this.destinationSort = page.getByRole('button', { name: 'Destination' });
     // Initialize table structure locators
-    this.logsTable = page.locator('.MuiTable-root');
     this.logsColumns = page.locator('thead tr th');
     this.logsRows = page.locator('tbody tr');
+
     // Initialize column-specific locators
     this.serviceColumn = page.locator('tbody tr td:nth-child(3)');
     this.statusColumn = page.locator('tbody tr td:nth-child(5)');
     this.destinationColumn = page.locator('tbody tr td:nth-child(4)');
     this.dateColumn = page.locator('tbody tr td:nth-child(2)');
     this.attemptsColumn = page.locator('tbody tr td:nth-child(6)');
+
     // Initialize pagination locators
-    this.paginationLimit25 = page.locator('//li[@data-value="25"]');
-    this.paginationLimit50 = page.locator('//li[@data-value="50"]');
-    this.paginationLimit100 = page.locator('//li[@data-value="100"]');
+    this.paginationLimit25 = page.getByRole('option', { name: '25' });
+    this.paginationLimit50 = page.getByRole('option', { name: '50' });
+    this.paginationLimit100 = page.getByRole('option', { name: '100' });
     this.paginationLimit = page.locator('#_r_a_');
     this.nextPage = page.getByRole('button', { name: 'Go to next page' });
     this.previousPage = page.getByRole('button', { name: 'Go to previous page' });
