@@ -13,7 +13,7 @@ export const DashboardData: DashboardDataSchema = {
     },
 
     destination: {
-      emailDestination: 'testuser@example.com',
+      emailDestination: 'karanasija',
       invalid: '@@'
     },
 
