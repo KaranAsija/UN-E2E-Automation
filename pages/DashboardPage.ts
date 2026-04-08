@@ -37,12 +37,12 @@ export class DashboardPage {
   constructor(page: Page) {
     this.page = page;
     // Initialize filter locators
-    this.startDateFilter = page.locator('#_r_2_');
-    this.endDateFilter = page.locator('#_r_4_');
-    this.serviceFilter = page.locator('#_r_6_');
-    this.statusFilter = page.locator('#_r_7_');
-    this.destinationFilter = page.locator('#_r_8_');
-    this.attemptsFilter = page.locator('#_r_9_');
+    this.startDateFilter = page.getByLabel('Start Date');
+    this.endDateFilter = page.getByLabel('End Date');
+    this.serviceFilter = page.getByLabel('Service');
+    this.statusFilter = page.getByLabel('Status');
+    this.destinationFilter = page.getByLabel('Destination');
+    this.attemptsFilter = page.getByLabel('Attempts');
     // Initialize sorting locators
     this.dateSort = page.getByRole('button', { name: 'Date' })
     this.statusSort = page.getByRole('button', { name: 'Status' });
