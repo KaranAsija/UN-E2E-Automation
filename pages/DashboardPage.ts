@@ -21,11 +21,11 @@ export class DashboardPage {
   readonly logsRows: Locator;
 
   // columns
-  readonly serviceColumn: Locator;
-  readonly statusColumn: Locator;
-  readonly destinationColumn: Locator;
-  readonly dateColumn: Locator;
-  readonly attemptsColumn: Locator;
+  readonly serviceCells: Locator;
+  readonly statusCells: Locator;
+  readonly destinationCells: Locator;
+  readonly dateCells: Locator;
+  readonly attemptsCells: Locator;
 
   // pagination
   readonly paginationLimit25: Locator;
@@ -34,6 +34,9 @@ export class DashboardPage {
   readonly paginationLimit: Locator;
   readonly nextPage: Locator;
   readonly previousPage: Locator;
+  // empty table state
+  readonly emptyStateMessage: Locator;
+  
   constructor(page: Page) {
     this.page = page;
     // Initialize filter locators
@@ -52,12 +55,15 @@ export class DashboardPage {
     this.logsColumns = page.locator('thead tr th');
     this.logsRows = page.locator('tbody tr');
 
-    // Initialize column-specific locators
-    this.serviceColumn = page.locator('tbody tr td:nth-child(3)');
-    this.statusColumn = page.locator('tbody tr td:nth-child(5)');
-    this.destinationColumn = page.locator('tbody tr td:nth-child(4)');
-    this.dateColumn = page.locator('tbody tr td:nth-child(2)');
-    this.attemptsColumn = page.locator('tbody tr td:nth-child(6)');
+    // empty table data state locator
+    this.emptyStateMessage = this.page.getByText('No Data Found');
+
+    // Initialize column cells locators
+    this.serviceCells = page.locator('tbody tr td:nth-child(3)');
+    this.statusCells = page.locator('tbody tr td:nth-child(5)');
+    this.destinationCells = page.locator('tbody tr td:nth-child(4)');
+    this.dateCells = page.locator('tbody tr td:nth-child(2)');
+    this.attemptsCells = page.locator('tbody tr td:nth-child(6)');
 
     // Initialize pagination locators
     this.paginationLimit25 = page.getByRole('option', { name: '25' });
@@ -101,23 +107,23 @@ export class DashboardPage {
   // Applies sorting on specified column and waits for table reload
   async applySort(locator: Locator): Promise<void> {
     await locator.click();
-    await this.waitForTableToLoad();
+    await this.waitForTableUpdate();
   }
   // Applies filter value and expands pagination size to capture maximum dataset
   async applyFilter(locator: Locator, value: string): Promise<void> {
     await locator.fill(value);
     await this.changePaginationSize(this.paginationLimit100);
-    await this.waitForTableToLoad();
+    await this.waitForTableUpdate();
   }
   // Changes pagination size and waits until updated table loads
   async changePaginationSize(pageSize: Locator): Promise<void> {
     await this.paginationLimit.click();
     await pageSize.click();
-    await this.waitForTableToLoad();
+    await this.waitForTableUpdate();
   }
   // Returns number of visible rows in logs table
   async getRowsCount(): Promise<number> {
-    await this.waitForTableToLoad();
+    await this.waitForTableUpdate();
     return await this.logsRows.count();
   }
   // Retrieves all table header column names
@@ -125,9 +131,12 @@ export class DashboardPage {
     return await this.logsColumns.allTextContents();
   }
   // wait for the pagination table to load
-  async waitForTableToLoad(): Promise<void> {
-    await this.logsRows.first().waitFor({ state: 'visible' });
-  }
+  async waitForTableUpdate(): Promise<void> {
+  await Promise.race([
+    this.logsRows.first().waitFor({ state: 'visible' }),
+    this.emptyStateMessage.waitFor({ state: 'visible' }),
+  ]);
+}
   // Returns column values that do NOT match applied filter condition
   async getInvalidColumnValues(column: Locator, expected: string): Promise<string[]> {
     const invalid: string[] = [];
@@ -148,7 +157,7 @@ export class DashboardPage {
   async getInvalidDestinationValues(expected: string): Promise<string[]> {
     const invalid: string[] = [];
     while (true) {
-      const values = await this.destinationColumn
+      const values = await this.destinationCells
         .locator('div')
         .evaluateAll((elements) => elements.map((el) => el.getAttribute('aria-label')).filter(Boolean) as string[]);
       for (const val of values) {
