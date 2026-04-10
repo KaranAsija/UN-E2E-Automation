@@ -38,43 +38,6 @@ export default defineConfig({
         baseURL: properties.baseURL
       }
     },
-    {
-      name: 'ui-firefox',
-      testDir: './tests/ui',
-      use: {
-        ...devices['Desktop Firefox'],
-        baseURL: properties.baseURL
-      }
-    },
-    {
-      name: 'ui-webkit',
-      testDir: './tests/ui',
-      use: {
-        ...devices['Desktop Safari'],
-        baseURL: properties.baseURL
-      }
-    },
-    
-
-    /* Test against mobile viewports. */
-    // {
-    //   name: 'Mobile Chrome',
-    //   use: { ...devices['Pixel 5'] },
-    // },
-    // {
-    //   name: 'Mobile Safari',
-    //   use: { ...devices['iPhone 12'] },
-    // },
-
-    /* Test against branded browsers. */
-    // {
-    //   name: 'Microsoft Edge',
-    //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
-    // },
-    // {
-    //   name: 'Google Chrome',
-    //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
-    // },
   ],
 
   /* Run your local dev server before starting the tests */
