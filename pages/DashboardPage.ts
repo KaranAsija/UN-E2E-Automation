@@ -1,5 +1,4 @@
 import { Page, Locator } from '@playwright/test';
-import { ensureAuthenticated } from '../utils/auth-helper';
 export class DashboardPage {
   readonly page: Page;
   // filters
@@ -76,7 +75,6 @@ export class DashboardPage {
   // Navigates to dashboard page and waits until page loads completely
   async navigateToDashboardPage(){
     await this.page.goto('/dashboard');
-    await ensureAuthenticated(this.page);
     await this.page.waitForURL('/dashboard');
   }
   // Converts dashboard date string into valid JS Date object after removing ordinal suffix
