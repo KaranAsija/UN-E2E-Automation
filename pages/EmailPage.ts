@@ -1,6 +1,5 @@
 import { Page, Locator } from '@playwright/test';
 import { EmailPayload } from '../types/email-types';
-import { ensureAuthenticated } from '../utils/auth-helper';
 export class EmailPage {
   page: Page;
   // input fields
@@ -71,7 +70,6 @@ export class EmailPage {
   // Navigates to the Email Editor page and ensures user is authenticated
   async navigateToEmailPage(): Promise<void> {
     await this.page.goto('/services/email-editor');
-    await ensureAuthenticated(this.page);
     await this.page.waitForURL('/services/email-editor');
   }
 // Clicks the Send button to submit the email request
