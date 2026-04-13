@@ -62,4 +62,4 @@ yarn-error.log*
 # =========================
 coverage/
 .nyc_output/
-storageState.json
+playwright/.auth/user.json

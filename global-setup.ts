@@ -22,7 +22,7 @@ async function globalSetup(config: FullConfig) {
   await page.waitForURL('**/dashboard');
 
   await context.storageState({
-    path: 'storageState.json',
+    path: 'playwright/.auth/user.json',
   });
 
   await browser.close();
