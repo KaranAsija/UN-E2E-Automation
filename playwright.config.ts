@@ -16,7 +16,7 @@ export default defineConfig({
   workers: 1,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: 'html',
-  globalSetup: './global-setup.ts',
+  globalSetup: './global-setup',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
@@ -31,19 +31,9 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'ui-chromium',
-      testDir: './tests/ui',
-      use: {
-        ...devices['Desktop Chrome'],
-        baseURL: properties.baseURL
-      }
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'] },
     },
-  ],
 
-  /* Run your local dev server before starting the tests */
-  // webServer: {
-  //   command: 'npm run start',
-  //   url: 'http://localhost:3000',
-  //   reuseExistingServer: !process.env.CI,
-  // },
+  ],
 });
