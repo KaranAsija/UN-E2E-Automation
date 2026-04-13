@@ -31,9 +31,26 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      name: 'ui-chromium',
+      testDir: './tests/ui',
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: properties.baseURL
+      }
     },
+    {
+      name: 'api-tests',
+      testDir: './tests/api',
+      use: {
+        baseURL: properties.apiBaseURL as string,
+        extraHTTPHeaders: {
+          "X-Client-Id": properties.clientId || "",
+          "Content-type": "application/json"
+        },
+        trace: 'off',
+        video: 'off'
+      }
+    }
 
   ],
 });
