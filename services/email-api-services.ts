@@ -4,32 +4,47 @@ import axios, { AxiosResponse } from 'axios';
 import path from 'path';
 import { APIRequestContext, APIResponse, expect } from '@playwright/test';
 import { PresignedUrl,  PreSignedUrlWrapper, DeliveryStatusResponse} from '../types/email-api-types';
+
+/**
+ * Service class responsible for interacting with the Email Notification API.
+ * Provides helper methods to:
+ * - send emails
+ * - upload attachments using presigned S3 URLs
+ * - check delivery status
+ * - poll until delivery status reaches expected state
+ */
 export class EmailApiService  {
+    // Playwright API request context used to make HTTP requests.
     private request: APIRequestContext;
+    /**
+     * Common headers used for authenticated API requests.
+     * Currently includes Bearer authorization token.
+     */
     private headers: Record<string, string>;
     constructor(request: APIRequestContext,accessToken: string){
+        // Initializes EmailApiService instance.
         this.request = request;
         this.headers = {
             Authorization: `Bearer ${accessToken}`
         };
     }
-    
+    // Sends an email notification request without attachment
     async sendEmail(payload: unknown): Promise<APIResponse> {
         return await this.request.post('/notify', {
             headers: this.headers,
             data: payload
         })
     }
-    async getDelvieryStatus(messageId: string): Promise<APIResponse>{
+    //  Fetches delivery status of a previously triggered email.
+    async getDeliveryStatus(messageId: string): Promise<APIResponse>{
         return await this.request.get(`/delivery-status/${messageId}`, {
             headers: this.headers
         });
     }
-    async getLogs(): Promise<APIResponse> {
-        return await this.request.get('/logs', {
-            headers: this.headers
-        });
-    }
+    /*Uploads a single attachment file to S3 using a presigned URL.
+     * This method constructs multipart/form-data request using fields provided
+     * by backend and uploads file directly to S3 bucket.
+    */
     async sendEmailAttachment(
         presigned: PresignedUrl,
         filePath: string
@@ -46,6 +61,7 @@ export class EmailApiService  {
         });
         return uploadResponse;
     }
+    //Uploads multiple attachment files in parallel using multiple presigned URLs.
     async uploadMultipleAttachments(
         preSignedUrls: PreSignedUrlWrapper[],
         files: string[]
@@ -61,21 +77,21 @@ export class EmailApiService  {
 
         return Promise.all(uploadPromises);
     }
+    // Polls email delivery status until expected status is reached or timeout occurs.
+    async waitForDelivery(
+        messageId: string,
+        expectedStatus = 'sent'
+    ): Promise<DeliveryStatusResponse> {
+        let body!: DeliveryStatusResponse;
 
- async waitForDelivery(
-    messageId: string,
-    expectedStatus = 'sent'
-  ): Promise<DeliveryStatusResponse> {
-  let body!: DeliveryStatusResponse;
-
-  await expect.poll(async () => {
-    const res = await this.getDelvieryStatus(messageId);
-    body = await res.json();
-    return body.data.deliveryStatus;
-  }, {
-    timeout: 20000,
-    intervals: [2000]
-  }).toBe(expectedStatus);
+        await expect.poll(async () => {
+        const res = await this.getDeliveryStatus(messageId);
+        body = await res.json();
+        return body.data.deliveryStatus;
+    }, {
+        timeout: 20000,
+        intervals: [2000]
+    }).toBe(expectedStatus);
 
   return body;
 }
