@@ -6,7 +6,7 @@ import { deliveryStatusResponseSchema, errorResponseSchema } from '../../schemas
 import { validateSchema } from '../../utils/schema-validator';
 import path from 'path';
 
-test.describe('Email API test cases', async() => {
+test.describe('Email API test cases', () => {
 let emailApi!: EmailApiService;
 
 test.beforeEach(async({request,accessToken}) => {
@@ -59,6 +59,14 @@ test.skip('TC_EMAIL_005 Send email with multiple attachments', async() => {
         "test-files/TestDoc.docx",
     ]
     const uploadResponses = await emailApi.uploadMultipleAttachments(body.preSignedUrls, files);
+    for (const [index, response] of uploadResponses.entries()) {
+        await test.step(`Validate upload status for ${files[index]}`, async () => {
+        expect(
+            response.status,
+            `TC_EMAIL_005: Expected upload status 204 for ${files[index]}`
+        ).toBe(204);
+        });
+    }
     const deliveryRes = await emailApi.waitForDelivery(body.messageId);
     validateSchema(deliveryStatusResponseSchema, deliveryRes);
 
@@ -67,11 +75,22 @@ test.skip('TC_EMAIL_006 Send email with duplicate attachments', async() => {
     const response = await emailApi.sendEmail(emailPayload.emailWithDuplicateAttachments);
     expect(response.status(), "TC_EMAIL_006: Expected status 202 for duplicate attachments").toBe(202);
     const body = await response.json();
+    validateSchema(emailAttachmentResponseSchema, body);
     const files = [
         "test-files/SamplePDF.pdf",
         "test-files/SamplePDF.pdf"
     ];
     const uploadResponses = await emailApi.uploadMultipleAttachments(body.preSignedUrls, files);
+    for (const [index, response] of uploadResponses.entries()) {
+        await test.step(
+        `Validate duplicate upload ${index + 1} (${files[index]})`,
+        async () => {
+            expect(
+            response.status,
+            `TC_EMAIL_006: Expected upload status 204 for duplicate file ${files[index]}`
+            ).toBe(204);
+        });
+    }
     const deliveryRes = await emailApi.waitForDelivery(body.messageId);
     validateSchema(deliveryStatusResponseSchema, deliveryRes);
 });
@@ -105,6 +124,7 @@ test.skip('TC_EMAIL_010 Send email with file size exceeding the allowed limit', 
     const response = await emailApi.sendEmail(emailPayload.emailWithLargeAttachment);
     expect(response.status(), "TC_EMAIL_010: Expected status 202 for large attachment request").toBe(202);
     const body = await response.json();
+    validateSchema(emailAttachmentResponseSchema, body);
     const filePath = path.resolve('test-files/Video2.mp4');
     const presigned = body.preSignedUrls[0].s3;
     const uploadResponse = await emailApi.sendEmailAttachment(presigned, filePath);
@@ -117,7 +137,7 @@ test('TC_EMAIL_011 Send email with empty file name', async() => {
     validateSchema(errorResponseSchema, body);
     expect(body.message, "TC_EMAIL_011: Expected empty filename error").toBe("FileName cannot be empty");
 });
-test('TC_EMAIL_012 Send email with invalid fileName field in attachmnents array object', async() => {
+test('TC_EMAIL_012 Send email with invalid fileName field in attachments array object', async() => {
     const response = await emailApi.sendEmail(emailPayload.emailWithInvalidFileName);
     expect(response.status(), "TC_EMAIL_012: Expected status 400 for invalid filename field").toBe(400);
     const body = await response.json();
@@ -181,7 +201,7 @@ test('TC_EMAIL_020 Send email with subject field missing', async() => {
     validateSchema(errorResponseSchema, body);
     expect(body.message, "TC_EMAIL_020: Expected missing subject field error").toBe("subject is required");
 })
-test('TC_EMAIL_021 Send email with subject empty subject field', async() => {
+test('TC_EMAIL_021 Send email with empty subject field', async() => {
     const response = await emailApi.sendEmail(emailPayload.subjectFieldEmpty);
     expect(response.status(), "TC_EMAIL_021: Expected status 400 for empty subject field").toBe(400);
     const body = await response.json();
