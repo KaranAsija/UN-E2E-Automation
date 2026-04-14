@@ -62,4 +62,4 @@ yarn-error.log*
 # =========================
 coverage/
 .nyc_output/
-playwright/.auth/user.json
+playwright/.auth/
