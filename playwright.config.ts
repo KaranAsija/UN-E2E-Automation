@@ -35,7 +35,7 @@ export default defineConfig({
       testDir: './tests/ui',
       use: {
         ...devices['Desktop Chrome'],
-        baseURL: properties.baseURL
+        baseURL: properties.baseURL as string,
       }
     },
     {
