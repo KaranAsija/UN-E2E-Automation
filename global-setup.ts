@@ -3,6 +3,15 @@ import { LoginPage } from './pages/LoginPage';
 import { properties, getCredentials } from './config/properties';
 
 async function globalSetup(config: FullConfig) {
+  const isApiOnlyRun =
+        process.argv.includes('--project=api-tests') &&
+        !process.argv.includes('--project=ui-chromium') 
+
+  if (isApiOnlyRun) {
+      console.log('Skipping global setup for API tests');
+      return;
+  }
+  console.log('Running setup for ui tests');
   const browser = await chromium.launch();
 
   const context = await browser.newContext();
