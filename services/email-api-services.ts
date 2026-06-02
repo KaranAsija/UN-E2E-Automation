@@ -30,6 +30,8 @@ export class EmailApiService  {
     }
     // Sends an email notification request without attachment
     async sendEmail(payload: unknown): Promise<APIResponse> {
+        console.log("POST /notify request payload:");
+        console.log(payload);
         return await this.request.post('/notify', {
             headers: this.headers,
             data: payload
@@ -95,4 +97,64 @@ export class EmailApiService  {
 
   return body;
 }
+    async sendEmailAndWaitForDelivery(payload: unknown) {
+        console.log("Sending email request payload:");
+        console.log(payload);
+        const response = await this.sendEmail(payload);
+        console.log(`Response status: ${response.status()}`);
+        const body = await response.json();
+        console.log("Email API response body:");
+        console.log(body);
+        console.log(`messageId generated: ${body.messageId}`);
+        const deliveryStatus = await this.waitForDelivery(body.messageId);
+        console.log("Delivery status response:");
+        console.log(deliveryStatus);
+
+        return {
+            response,
+            body,
+            deliveryStatus
+        };
+    }
+    async sendEmailAndGetResponseBody(payload: unknown) {
+        console.log("Sending email request payload:");
+        console.log(payload);
+        const response = await this.sendEmail(payload);
+        console.log(`Response status: ${response.status()}`);
+        const body = await response.json();
+        console.log("Error response body:");
+        console.log(body);
+        return {
+            response,
+            body
+        };
+    }
+    async sendEmailUploadAttachmentsAndWaitDelivery(
+        payload: unknown,
+        files: string[]
+    ) {
+    console.log("Sending email with attachments payload:");
+    console.log(payload);
+    const response = await this.sendEmail(payload);
+    console.log(`Response status: ${response.status()}`);
+    const body = await response.json();
+    console.log("Attachment API response:");
+    console.log(body);
+
+    console.log("Uploading attachments:");
+    await this.uploadMultipleAttachments(
+        body.preSignedUrls,
+        files
+    );
+    console.log("Attachments uploaded successfully");
+    console.log(`messageId generated: ${body.messageId}`);
+    const deliveryStatus = await this.waitForDelivery(body.messageId);
+    console.log("Delivery status response:");
+    console.log(deliveryStatus);
+    return {
+        response,
+        body,
+        deliveryStatus
+    };
+    }
 }

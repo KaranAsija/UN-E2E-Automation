@@ -1,30 +1,32 @@
-import { EmailPayload } from "../../types/email-api-types"
+import { EmailPayload } from "../../types/email-api-types";
+import { getEmailConfig } from "../../config/properties";
+const emailConfig = getEmailConfig();
 export const emailPayload: Record<string, EmailPayload> = {
     validSingleDestination: {
         service: "email",
         subject: "Test subject", 
         body: "Test Body",
-        destination: "karanasija8483@gmail.com"
+        destination: emailConfig.primaryEmail
     },
     validMultipleDestination: {
         service: "email",
         subject: "Test subject", 
         body: "Test Body",
-        destination: "karanasija8483@gmail.com, dikshantsharma2005@gmail.com"
+        destination: `${emailConfig.primaryEmail}, ${emailConfig.secondaryEmail}`
     },
     emailWithCcBcc: {
         service: "email",
         subject: "Test subject",
         body: "Test Body", 
-        destination: "karanasija8483@gmail.com",
-        cc: "karanasija8483@gmail.com",
-        bcc: "karanasija8483@gmail.com"
+        destination: emailConfig.primaryEmail,
+        cc: emailConfig.primaryEmail,
+        bcc: emailConfig.primaryEmail
     },
     emailWithAttachment: {
         service: "email",
         subject: "Test subject",
         body: "Test Body", 
-        destination: "karanasija8483@gmail.com",
+        destination: emailConfig.primaryEmail,
         attachments: [
             "SamplePDF.pdf"
         ]
@@ -33,7 +35,7 @@ export const emailPayload: Record<string, EmailPayload> = {
         service: "email",
         subject: "Test subject",
         body: "Test Body", 
-        destination: "karanasija8483@gmail.com",
+        destination: emailConfig.primaryEmail,
         attachments: [
             "SamplePDF.pdf", "two-truths.png", "TestDoc.docx"
         ]
@@ -42,14 +44,14 @@ export const emailPayload: Record<string, EmailPayload> = {
         service: "email",
         subject: "Test subject",
         body: "Test Body", 
-        destination: "karanasija8483@gmail.com",
+        destination: emailConfig.primaryEmail,
         attachments: [
             "SamplePDF.pdf", "SamplePDF.pdf"
         ]
     },
     emailWithDuplicateDestination: {
         service: "email",
-        destination: "karanasija8483@gmail.com, karanasija8483@gmail.com",
+        destination: `${emailConfig.primaryEmail}, ${emailConfig.primaryEmail}`,
         subject: "Test Subject",
         body: "Test Body"
     },
@@ -57,7 +59,7 @@ export const emailPayload: Record<string, EmailPayload> = {
         service: "email",
         subject: "Test subject",
         body: "Test Body", 
-        destination: "karanasija8483@gmail.com",
+        destination: emailConfig.primaryEmail,
         attachments: [
             "empty.txt"
         ]
@@ -66,7 +68,7 @@ export const emailPayload: Record<string, EmailPayload> = {
         service: "email",
         subject: "Test Subject",
         body: "Test body",
-        destination: "karanasija8483@gmail.com",
+        destination: emailConfig.primaryEmail,
         attachments: [
             ".testPDF.pdf"
         ]
@@ -75,7 +77,7 @@ export const emailPayload: Record<string, EmailPayload> = {
         service: "email",
         subject: "Test Subject",
         body: "Test body",
-        destination: "karanasija8483@gmail.com",
+        destination: emailConfig.primaryEmail,
         attachments: [
             ""
         ]
@@ -84,7 +86,7 @@ export const emailPayload: Record<string, EmailPayload> = {
         service: "email",
         subject: "Test Subject",
         body: "Test body",
-        destination: "karanasija8483@gmail.com",
+        destination: emailConfig.primaryEmail,
         attachments: [
             {
                 "fileName": "testPDF.pdf",
@@ -96,7 +98,7 @@ export const emailPayload: Record<string, EmailPayload> = {
         service: "email",
         subject: "Test Subject",
         body: "Test body",
-        destination: "karanasija8483@gmail.com",
+        destination: emailConfig.primaryEmail,
         attachments: [
             {
                 "fileName": ".testPDF.pdf",
@@ -108,7 +110,7 @@ export const emailPayload: Record<string, EmailPayload> = {
         service: "email",
         subject: "Test Subject",
         body: "Test body",
-        destination: "karanasija8483@gmail.com",
+        destination: emailConfig.primaryEmail,
         attachments: [
             {
                 "fileName": "",
@@ -120,7 +122,7 @@ export const emailPayload: Record<string, EmailPayload> = {
         service: "email",
         subject: "Test Subject",
         body: "Test Body",
-        destination: "karanasija8483@gmail.com",
+        destination: emailConfig.primaryEmail,
         attachments: [
             "test.pdf",
         {
@@ -133,11 +135,11 @@ export const emailPayload: Record<string, EmailPayload> = {
         service: "email",
         subject: "Test Subject",
         body: "Test body",
-        destination: "karanasija8483@gmail.com",
+        destination: emailConfig.primaryEmail,
         attachments: [
             {
                 "fileName": "testPDF.pdf",
-                "url": "https://example.com/test.pdf"
+                "url": "not-a-url"
             }
         ]
     },
@@ -145,7 +147,7 @@ export const emailPayload: Record<string, EmailPayload> = {
         service: "email",
         subject: "Test Subject",
         body: "Test Body",
-        destination: "karanasija8483@gmail.com",
+        destination: emailConfig.primaryEmail,
         attachments: [
         {
             "fileName": "testPDF.pdf", 
@@ -158,7 +160,7 @@ export const emailPayload: Record<string, EmailPayload> = {
         service: "email",
         subject: "Test Subject",
         body: "Test Body",
-        destination: "karanasija8483@gmail.com",
+        destination: emailConfig.primaryEmail,
         attachments: [
             "testPDF.pdf", "testJPG.jpg", "testDoc.docx", "test.pdf", "test123.pdf", "Test12345.png", "test.csv", "testCSV.csv", "test.jmx", "test.png", "test.pdf"
         ]
@@ -167,24 +169,24 @@ export const emailPayload: Record<string, EmailPayload> = {
         service: "email",
         subject: "Test subject",
         body: "Test body",
-        destination: "karanasija8483@gmail.com",
+        destination: emailConfig.primaryEmail,
         attachments: [
             'Video.mp4'
         ]
     },
     serviceFieldMissing: {
-        destination: "karanasija8483@gmail.com",
+        destination: emailConfig.primaryEmail,
         subject: "Test subject",
         body: "Test body"
     },
     subjectFieldMissing: {
         service: "email",
-        destination: "karanasija8483@gmail.com",
+        destination: emailConfig.primaryEmail,
         body: "Test body"
     },
     bodyFieldMissing: {
         service: "email",
-        destination: "karanasija8483@gmail.com",
+        destination: emailConfig.primaryEmail,
         subject: "Test Subject"
     },
     destinationFieldMissing: {
@@ -194,13 +196,13 @@ export const emailPayload: Record<string, EmailPayload> = {
     },
     subjectFieldEmpty: {
         service: "email",
-        destination: "karanasija8483@gmail.com",
+        destination: emailConfig.primaryEmail,
         body: "Test body",
         subject: ""
     },
     bodyFieldEmpty: {
         service: "email",
-        destination: "karanasija8483@gmail.com",
+        destination: emailConfig.primaryEmail,
         body: "",
         subject: "Test Subject"
     },
@@ -212,7 +214,7 @@ export const emailPayload: Record<string, EmailPayload> = {
     },
     longerSubjectField: {
         service: "email",
-        destination: "karanasija8483@gmail.com",
+        destination: emailConfig.primaryEmail,
         body: "Test body",
         subject: "A".repeat(256)
     },
@@ -224,33 +226,33 @@ export const emailPayload: Record<string, EmailPayload> = {
     },
     emailWithMessageField: {
         service: "email",
-        destination: "karanasija8483@gmail.com",
+        destination: emailConfig.primaryEmail,
         subject: "Test Subject",
         body: "Test Body",
         message: "Test message"
     },
     emailWithAdditionalField: {
         service: "email",
-        destination: "karanasija8483@gmail.com",
+        destination: emailConfig.primaryEmail,
         subject: "Test Subject",
         body: "Test Body",
         priority: "Test message"
     },
     invalidServiceValue: {
         service: "push",
-        destination: "karanasija8483@gmail.com",
+        destination: emailConfig.primaryEmail,
         subject: "Test Subject",
         body: "Test Body"
     },
     trailingCommasInDestination: {
         service: "email",
-        destination: "karanasija8483@gmail.com,,",
+        destination: `${emailConfig.primaryEmail},,`,
         subject: "Test Subject",
         body: "Test Body"
     },
     uppercaseServiceValue: {
         service: "Email",
-        destination: "karanasija8483@gmail.com",
+        destination: emailConfig.primaryEmail,
         subject: "Test Subject",
         body: "Test Body"
     }

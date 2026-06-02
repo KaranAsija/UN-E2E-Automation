@@ -1,0 +1,22 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "https://un.stage.aftl.biz",
+      "localStorage": [
+        {
+          "name": "accessToken",
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OSwidXNlcm5hbWUiOiJrYXJhbkBna21pdCIsImlhdCI6MTc3NjA4NDA1OCwiZXhwIjoxNzc2MDg0OTU4fQ.2zgpn49WjNvxmyomMHOvzKfrIefy-NzUkXSN2iFvMuo"
+        },
+        {
+          "name": "clientId",
+          "value": "GKMIT"
+        },
+        {
+          "name": "refreshToken",
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OSwidXNlcm5hbWUiOiJrYXJhbkBna21pdCIsImlhdCI6MTc3NjA4NDA1OCwiZXhwIjoxNzc2Njg4ODU4fQ.RKHVO3hQhJqSu3TDhn1rw8j-QkQF4Jh_9ghaJWLN4yU"
+        }
+      ]
+    }
+  ]
+}
